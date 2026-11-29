@@ -264,13 +264,12 @@
                         <span id="checkin-reward-status-badge" class="px-3 py-1 rounded text-xs font-bold bg-sky-100 text-mario-ink border-2 border-mario-ink text-center">
                             ⏳ 等待自動結算加點
                         </span>
-                        <button onclick="manualTriggerMorningBonus()" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
-                    <button onclick="manualTriggerMorningBonus()" id="btn-checkin-bonus" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
-                        <i class="fa-solid fa-bolt mr-1"></i> 立即結算今日準時獎勵
-                    </button>
+                        <button onclick="manualTriggerMorningBonus()" id="btn-checkin-bonus" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
+                            <i class="fa-solid fa-bolt mr-1"></i> 立即結算今日準時獎勵
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
 
         <!-- Stats Bar -->
         <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFFBEB]">
@@ -527,14 +526,17 @@
             <div id="growth-sub-cards" class="space-y-4">
                 <div id="growth-batch-bar" class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-white">
                     <div id="growth-batch-buttons" class="flex flex-wrap items-center gap-2">
-                        <button onclick="openBatchGrowthActionModal('positive')" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs hover:brightness-105">
-                            <i class="fa-solid fa-star mr-1"></i> 多人集體加點
+                        <button onclick="openBatchGrowthActionModal('positive', true)" class="pixel-btn px-3 py-1.5 bg-mario-red text-white font-pixel font-bold text-xs hover:brightness-105">
+                            <i class="fa-solid fa-users mr-1"></i> 全班加點
                         </button>
-                        <button onclick="openBatchGrowthActionModal('deduct')" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel font-bold text-xs hover:brightness-105">
-                            <i class="fa-solid fa-coins mr-1"></i> 多人集體扣點
+                        <button onclick="openBatchGrowthActionModal('positive', false)" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs hover:brightness-105">
+                            <i class="fa-solid fa-star mr-1"></i> 多人/組別加點
                         </button>
-                        <button onclick="openBatchGrowthActionModal('habit')" class="pixel-btn px-3 py-1.5 bg-orange-400 text-mario-ink font-pixel font-bold text-xs hover:brightness-105">
-                            <i class="fa-solid fa-bell mr-1"></i> 多人習慣提醒
+                        <button onclick="openBatchGrowthActionModal('deduct', false)" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel font-bold text-xs hover:brightness-105">
+                            <i class="fa-solid fa-coins mr-1"></i> 多人/組別扣點
+                        </button>
+                        <button onclick="openBatchGrowthActionModal('habit', false)" class="pixel-btn px-3 py-1.5 bg-orange-400 text-mario-ink font-pixel font-bold text-xs hover:brightness-105">
+                            <i class="fa-solid fa-bell mr-1"></i> 多人/組別習慣提醒
                         </button>
                     </div>
                     <span id="pending-tasks-summary-pill" class="px-3 py-1 rounded bg-rose-100 text-mario-red border-2 border-mario-ink text-xs font-bold">
@@ -894,58 +896,44 @@
                     <div class="flex gap-2 pt-2 border-t border-slate-200">
                         <input type="text" id="sgm-custom-pos-label" placeholder="自訂亮點行為原因..." class="flex-1 px-2.5 py-1.5 border-2 border-mario-ink rounded text-xs font-bold">
                         <input type="number" id="sgm-custom-pos-pts" value="1" min="1" class="w-16 px-2 py-1.5 border-2 border-mario-ink rounded text-xs font-black text-center">
-                        <button onclick="submitCustomPositive()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs">加點</button>
+                        <button onclick="submitCustomPositive()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs">+ 加點</button>
                     </div>
                 </div>
 
-                <!-- Deduct Panel -->
+                <!-- Deduction Panel -->
                 <div id="sgm-panel-deduct" class="hidden space-y-3">
                     <div id="sgm-deduct-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
                     <div class="flex gap-2 pt-2 border-t border-slate-200">
                         <input type="text" id="sgm-custom-ded-label" placeholder="自訂扣點原因..." class="flex-1 px-2.5 py-1.5 border-2 border-mario-ink rounded text-xs font-bold">
-                        <input type="number" id="sgm-custom-ded-pts" value="2" min="1" class="w-16 px-2 py-1.5 border-2 border-mario-ink rounded text-xs font-black text-center">
-                        <button onclick="submitCustomDeduction()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel font-bold text-xs">扣點</button>
+                        <input type="number" id="sgm-custom-ded-pts" value="1" min="1" class="w-16 px-2 py-1.5 border-2 border-mario-ink rounded text-xs font-black text-center">
+                        <button onclick="submitCustomDeduction()" class="pixel-btn px-3 py-1.5 bg-mario-red text-white font-pixel font-bold text-xs">- 扣點</button>
                     </div>
                 </div>
 
-                <!-- Habit Panel -->
+                <!-- Habit Reminder Panel -->
                 <div id="sgm-panel-habit" class="hidden space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 bg-orange-50 px-3 py-2 rounded border border-orange-200 text-xs">
-                        <span class="font-bold text-slate-700">⏱️ 系統自動記錄登記時間（可自訂補充事發時間備註）：</span>
-                        <button onclick="exportHabitCSV()" class="px-2.5 py-1 rounded bg-white border border-mario-ink font-bold text-mario-ink hover:bg-amber-100">
-                            <i class="fa-solid fa-file-excel mr-1 text-emerald-700"></i> 匯出習慣紀錄 Excel
-                        </button>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 A｜上學遲到<div id="sgm-track-A" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 B｜上課鐘遲到<div id="sgm-track-B" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 C｜一般習慣<div id="sgm-track-C" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">
-                            <div class="font-bold text-slate-600">軌道A｜上學遲到</div>
-                            <div id="sgm-track-A" class="font-arcade text-base text-mario-red mt-1">0/3</div>
-                        </div>
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">
-                            <div class="font-bold text-slate-600">軌道B｜上課鐘遲到</div>
-                            <div id="sgm-track-B" class="font-arcade text-base text-mario-red mt-1">0/3</div>
-                        </div>
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">
-                            <div class="font-bold text-slate-600">軌道C｜一般提醒</div>
-                            <div id="sgm-track-C" class="font-arcade text-base text-mario-red mt-1">0/3</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs">
-                        <label class="font-bold text-slate-700 shrink-0">事發時間/說明(選填)：</label>
-                        <input type="text" id="sgm-habit-incident-note" placeholder="例如：08:15 第一節自然課" class="flex-1 px-2.5 py-1.5 border-2 border-mario-ink rounded font-bold bg-white">
+                    <div>
+                        <input type="text" id="sgm-habit-incident-note" placeholder="選填：補充事發時間或具體狀況說明..." class="w-full px-2.5 py-1.5 border-2 border-mario-ink rounded text-xs font-bold bg-amber-50/40">
                     </div>
                     <div id="sgm-habit-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
                 </div>
 
-                <!-- Treasure Panel -->
-                <div id="sgm-panel-treasure" class="hidden space-y-3">
-                    <div id="sgm-honor-wheel-bar" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded bg-amber-50 border-2 border-mario-ink">
-                        <span class="text-xs font-bold">滿 <b id="sgm-honor-req">50</b> 點可兌換榮耀驚喜轉盤！</span>
-                        <button onclick="triggerHonorWheelFromModal()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel font-bold text-xs">
-                            🎡 啟動榮耀驚喜轉盤
-                        </button>
-                    </div>
-                    <div id="sgm-treasure-list" class="space-y-2"></div>
+                <!-- Treasure Box Panel -->
+                <div id="sgm-panel-treasure" class="hidden space-y-2.5">
+                    <div id="sgm-treasure-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                </div>
+
+                <!-- Honor Wheel Trigger Bar -->
+                <div id="sgm-honor-wheel-bar" class="pt-3 border-t-2 border-mario-ink flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-600">累積滿 <b id="sgm-honor-req">50</b> 點可消耗啟動轉盤</span>
+                    <button onclick="triggerHonorWheelFromModal()" class="pixel-btn px-4 py-2 bg-mario-gold text-mario-ink font-pixel font-black text-xs">
+                        🎡 啟動榮耀驚喜轉盤
+                    </button>
                 </div>
             </div>
         </div>
@@ -981,25 +969,59 @@
         </div>
     </div>
 
-    <!-- 3. 多人集體加扣分/習慣提醒彈窗 -->
+    <!-- 3. 多人集體加扣分/習慣提醒彈窗 (支援群組快選、編輯分組與全班加點) -->
     <div id="batch-growth-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-3">
-        <div class="pixel-card bg-white w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="pixel-card bg-white w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             <div class="px-4 py-3 bg-mario-sky text-white border-b-3 border-mario-ink flex items-center justify-between">
                 <h3 id="bgm-title" class="font-pixel text-base font-black">多人集體登記</h3>
                 <button onclick="closeModal('batch-growth-modal')" class="w-7 h-7 rounded bg-white text-mario-ink border-2 border-mario-ink font-black">✕</button>
             </div>
             <div class="p-4 overflow-y-auto space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold">1. 勾選學生（可多選）</span>
-                    <div class="flex gap-2">
-                        <button onclick="toggleAllBatchStudents(true)" class="px-2 py-1 rounded bg-slate-200 text-xs font-bold">全選</button>
-                        <button onclick="toggleAllBatchStudents(false)" class="px-2 py-1 rounded bg-slate-200 text-xs font-bold">清除</button>
+                <!-- 群組快選列 -->
+                <div class="p-2.5 rounded bg-amber-50 border-2 border-mario-ink space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black text-mario-ink">⚡ 群組 / 組別一鍵快選（點擊組別自動勾選該組成員）：</span>
+                        <button onclick="toggleGroupEditorPanel()" class="px-2.5 py-1 rounded bg-white border border-mario-ink text-[11px] font-bold hover:bg-amber-100">
+                            ⚙️ 設定各組座號
+                        </button>
+                    </div>
+                    <div id="bgm-groups-bar" class="flex flex-wrap items-center gap-1.5"></div>
+                    <!-- 可展開的群組設定面板 -->
+                    <div id="bgm-group-editor" class="hidden pt-2 border-t border-amber-300 space-y-2 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="font-bold text-slate-700">編輯組別與座號（逗號分隔，如 <code>1, 2, 3</code>）：</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="addCustomGroupRow()" class="px-2 py-0.5 rounded bg-sky-100 border border-mario-ink font-bold">+ 新增組別</button>
+                                <button onclick="autoGroupBySeatingCols()" class="px-2 py-0.5 rounded bg-emerald-100 border border-mario-ink font-bold">依座位直排分組</button>
+                            </div>
+                        </div>
+                        <div id="bgm-group-editor-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                        <div class="flex justify-end">
+                            <button onclick="saveCustomGroups()" class="pixel-btn px-3 py-1 bg-mario-greenLight text-white font-pixel font-bold text-xs">儲存分組設定</button>
+                        </div>
                     </div>
                 </div>
-                <div id="bgm-students-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 max-h-48 overflow-y-auto p-2 bg-slate-50 rounded border-2 border-slate-200"></div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold">1. 確認勾選學生（已選 <b id="bgm-selected-count" class="text-mario-red">0</b> 人）</span>
+                        <div class="flex gap-2">
+                            <button onclick="toggleAllBatchStudents(true)" class="px-2.5 py-1 rounded bg-mario-gold border border-mario-ink text-xs font-bold">🌟 全班全選</button>
+                            <button onclick="toggleAllBatchStudents(false)" class="px-2.5 py-1 rounded bg-slate-200 border border-slate-400 text-xs font-bold">清除重選</button>
+                        </div>
+                    </div>
+                    <div id="bgm-students-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 max-h-44 overflow-y-auto p-2 bg-slate-50 rounded border-2 border-slate-200"></div>
+                </div>
+
                 <div>
                     <div class="text-xs font-bold mb-2">2. 點選套用項目</div>
                     <div id="bgm-presets-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    <!-- 自訂集體加減點輸入列 -->
+                    <div id="bgm-custom-row" class="flex gap-2 pt-3 mt-3 border-t border-slate-200">
+                        <input type="text" id="bgm-custom-label" placeholder="或輸入自訂集體加/扣點理由（例如：全班秩序超棒）..." class="flex-1 px-2.5 py-1.5 border-2 border-mario-ink rounded text-xs font-bold">
+                        <input type="number" id="bgm-custom-pts" value="1" min="1" class="w-16 px-2 py-1.5 border-2 border-mario-ink rounded text-xs font-black text-center">
+                        <button onclick="executeCustomBatchGrowth()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs">確定套用</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1365,6 +1387,14 @@
                         { id: 'h6', label: '常規未配合', track: 'C' }
                     ]
                 },
+                groups: [
+                    { id: 'g1', name: '第1組', members: ['1', '2', '3', '4', '5'] },
+                    { id: 'g2', name: '第2組', members: ['6', '7', '8', '9', '10'] },
+                    { id: 'g3', name: '第3組', members: ['11', '12', '13', '14', '15'] },
+                    { id: 'g4', name: '第4組', members: ['16', '17', '18', '19', '20'] },
+                    { id: 'g5', name: '第5組', members: ['21', '22', '23', '24'] },
+                    { id: 'g6', name: '第6組', members: ['25', '26', '27', '28'] }
+                ],
                 wheels: {
                     habit: [
                         { id: 'wh1', name: '✍️ 靜心美字練習', desc: '工整抄寫國語課文一段。', weight: 12 },
@@ -2071,17 +2101,17 @@
             grid.innerHTML = state.students.map(s => {
                 const rec = state.checkins.records[s.num];
                 let cardStyle = 'bg-white hover:bg-amber-50';
-                let statusHtml = '<span class="text-[11px] font-bold text-slate-400">❓ 未到校（點擊打卡）</span>';
+                let statusHtml = '<span class="text-[11px] font-bold text-slate-400">🌱 小花苞（點擊打卡綻放）</span>';
                 const status = rec ? (rec.status || (rec.onTime ? 'ontime' : 'late')) : 'absent';
 
                 if (status === 'ontime') {
                     ontime++;
                     cardStyle = 'bg-emerald-100 hover:bg-emerald-200';
-                    statusHtml = `<span class="text-[11px] font-black text-emerald-800">⭐ 準時 (${rec.time})</span>`;
+                    statusHtml = `<span class="text-[11px] font-black text-emerald-800">⭐ 準時綻放 (${rec.time})</span>`;
                 } else if (status === 'late') {
                     late++;
                     cardStyle = 'bg-amber-100 hover:bg-amber-200';
-                    statusHtml = `<span class="text-[11px] font-black text-amber-800">⏰ 遲到 (${rec.time})</span>`;
+                    statusHtml = `<span class="text-[11px] font-black text-amber-800">⏰ 遲到綻放 (${rec.time})</span>`;
                 } else if (status === 'leave') {
                     leave++;
                     cardStyle = 'bg-sky-100 hover:bg-sky-200';
@@ -2089,6 +2119,10 @@
                 } else {
                     absent++;
                 }
+
+                // 未打卡或請假/未到時顯示「小花苞 🌱」，打卡後才綻放成該生專屬小花朵或植物！
+                const isBloomed = (status === 'ontime' || status === 'late');
+                const plantIcon = isBloomed ? getStudentFlower(s.num) : '🌱';
 
                 const statusControls = currentRole !== 'student' ? `
                     <div class="grid grid-cols-3 gap-1 pt-1.5 border-t border-slate-300/70 w-full text-[10px] font-bold" onclick="event.stopPropagation()">
@@ -2102,7 +2136,7 @@
                     <div onclick="toggleStudentCheckin('${s.num}')" class="pixel-btn p-2.5 text-left flex flex-col justify-between gap-1.5 cursor-pointer ${cardStyle}">
                         <div class="flex items-center justify-between w-full">
                             <span class="px-1.5 py-0.5 rounded bg-mario-ink text-mario-gold font-arcade text-[10px]">${s.num}</span>
-                            <span class="text-lg">${getStudentFlower(s.num)}</span>
+                            <span class="text-xl transition-transform duration-300 ${isBloomed ? 'scale-110' : 'opacity-85'}" title="${isBloomed ? '已打卡綻放！' : '小花苞等待打卡中'}">${plantIcon}</span>
                         </div>
                         <div class="font-pixel font-black text-sm text-mario-ink truncate w-full">${escapeHtml(s.name)}</div>
                         <div>${statusHtml}</div>
@@ -2117,25 +2151,25 @@
             document.getElementById('stat-checkin-absent').textContent = absent;
         }
 
-        function setStudentCheckinStatus(num, newStatus) {
+        function setStudentCheckinStatus(num, status) {
             if (currentRole === 'student') return;
             const s = findStudent(num);
             if (!s) return;
             const nowTime = getNowTimeStr();
-            if (newStatus === 'absent') {
+            const who = currentRole === 'teacher' ? '老師' : '小老師';
+            if (status === 'absent') {
                 delete state.checkins.records[num];
-                addTimeline(num, 'checkin', `登記未到校 (${nowTime})`, 0);
-                showToast(`已將 ${s.num}號 ${s.name} 設為「未到校」`, 'info');
+                showToast(`已將 ${s.num}號 ${s.name} 設為「未到校（小花苞）」`, 'info');
             } else {
-                const labelMap = { ontime: '準時到校', late: '上學遲到', leave: '請假' };
+                const labelMap = { ontime: '準時到校', late: '遲到', leave: '請假' };
                 state.checkins.records[num] = {
-                    status: newStatus,
+                    status,
                     time: nowTime,
-                    onTime: newStatus === 'ontime',
-                    recordedBy: currentRole === 'teacher' ? '老師' : '小老師'
+                    onTime: status === 'ontime',
+                    recordedBy: who
                 };
-                addTimeline(num, 'checkin', `出缺勤登記：${labelMap[newStatus]} (${nowTime})`, 0);
-                showToast(`已登記 ${s.num}號 ${s.name}「${labelMap[newStatus]}」(${nowTime})`, 'success');
+                addTimeline(num, 'checkin', `登記${labelMap[status]} (${nowTime} / ${who})`, 0);
+                showToast(`已登記 ${s.num}號 ${s.name}：${labelMap[status]}（${nowTime}）`, status === 'late' ? 'warn' : 'info');
             }
             saveState();
             renderCheckinView();
@@ -2149,7 +2183,7 @@
 
             if (currentStatus !== 'absent') {
                 if (currentRole === 'student') {
-                    showToast(`${s.name} 今日已登記（${rec.time}）！`, 'info');
+                    showToast(`${s.name} 今日已打卡綻放囉（${rec.time}）！`, 'info');
                     return;
                 }
                 delete state.checkins.records[num];
@@ -2171,7 +2205,7 @@
             addTimeline(num, 'checkin', onTime ? `晨光準時打卡 (${nowTime})` : `晨光遲到打卡 (${nowTime})`, 0);
             saveState();
             renderCheckinView();
-            showToast(`${getStudentFlower(num)} ${s.name} ${onTime ? '準時打卡成功' : '遲到打卡登記'}！（${nowTime}）`, onTime ? 'success' : 'warn');
+            showToast(`${getStudentFlower(num)} ${s.name} 小花苞綻放啦！（${onTime ? '準時打卡' : '遲到打卡'} ${nowTime}）`, onTime ? 'success' : 'warn');
         }
 
         function executeMorningBonus(isAuto = false) {
@@ -2878,18 +2912,164 @@
             spinActiveWheel(true);
         }
 
-        // ======================== BATCH GROWTH MODAL ========================
-        function openBatchGrowthActionModal(mode) {
+        // ======================== BATCH GROWTH MODAL (GROUPS & WHOLE CLASS) ========================
+        function ensureGroupsState() {
+            if (!Array.isArray(state.groups) || state.groups.length === 0) {
+                state.groups = [
+                    { id: 'g1', name: '第1組', members: ['1', '2', '3', '4', '5'] },
+                    { id: 'g2', name: '第2組', members: ['6', '7', '8', '9', '10'] },
+                    { id: 'g3', name: '第3組', members: ['11', '12', '13', '14', '15'] },
+                    { id: 'g4', name: '第4組', members: ['16', '17', '18', '19', '20'] },
+                    { id: 'g5', name: '第5組', members: ['21', '22', '23', '24'] },
+                    { id: 'g6', name: '第6組', members: ['25', '26', '27', '28'] }
+                ];
+            }
+        }
+
+        function updateBgmSelectedCount() {
+            const count = document.querySelectorAll('.bgm-student-chk:checked').length;
+            const el = document.getElementById('bgm-selected-count');
+            if (el) el.textContent = count;
+        }
+
+        function renderBgmGroupsBar() {
+            ensureGroupsState();
+            const bar = document.getElementById('bgm-groups-bar');
+            const customBtns = state.groups.map((g, idx) => `
+                <button onclick="selectBatchGroup(${idx})" class="pixel-btn px-2.5 py-1 bg-white hover:bg-mario-gold text-mario-ink font-pixel font-bold text-xs">
+                    ${escapeHtml(g.name)} <span class="text-[10px] text-slate-500">(${g.members.length}人)</span>
+                </button>
+            `).join('');
+
+            const dynamicBtns = `
+                <button onclick="selectDynamicBatchPreset('officers')" class="pixel-btn px-2.5 py-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-950 font-pixel font-bold text-xs">
+                    🎖️ 班級幹部
+                </button>
+                <button onclick="selectDynamicBatchPreset('outerClean')" class="pixel-btn px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-pixel font-bold text-xs">
+                    🌳 早掃外掃組
+                </button>
+            `;
+            bar.innerHTML = customBtns + dynamicBtns;
+        }
+
+        function selectBatchGroup(groupIdx) {
+            ensureGroupsState();
+            const g = state.groups[groupIdx];
+            if (!g) return;
+            const memberSet = new Set(g.members.map(String));
+            document.querySelectorAll('.bgm-student-chk').forEach(chk => {
+                chk.checked = memberSet.has(String(chk.value));
+            });
+            updateBgmSelectedCount();
+            showToast(`已一鍵選取「${g.name}」（共 ${g.members.length} 人）`, 'info');
+        }
+
+        function selectDynamicBatchPreset(type) {
+            const memberSet = new Set();
+            let label = '';
+            if (type === 'officers') {
+                label = '班級幹部';
+                state.officers.forEach(o => { if (o.studentNum && findStudent(o.studentNum)) memberSet.add(String(o.studentNum)); });
+            } else if (type === 'outerClean') {
+                label = '早掃外掃組';
+                state.cleaning.outer.forEach(r => { if (r.studentNum && findStudent(r.studentNum)) memberSet.add(String(r.studentNum)); });
+            }
+            document.querySelectorAll('.bgm-student-chk').forEach(chk => {
+                chk.checked = memberSet.has(String(chk.value));
+            });
+            updateBgmSelectedCount();
+            showToast(`已一鍵選取「${label}」（共 ${memberSet.size} 人）`, 'info');
+        }
+
+        function toggleGroupEditorPanel() {
+            const panel = document.getElementById('bgm-group-editor');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                renderGroupEditorList();
+            }
+        }
+
+        function renderGroupEditorList() {
+            ensureGroupsState();
+            const listEl = document.getElementById('bgm-group-editor-list');
+            listEl.innerHTML = state.groups.map((g, idx) => `
+                <div class="flex items-center gap-1.5">
+                    <input type="text" data-g-name="${idx}" value="${escapeAttr(g.name)}" class="w-24 px-2 py-1 border border-mario-ink rounded font-bold bg-white">
+                    <input type="text" data-g-members="${idx}" value="${escapeAttr(g.members.join(', '))}" placeholder="輸入座號如 1, 2, 3" class="flex-1 px-2 py-1 border border-mario-ink rounded font-bold bg-white">
+                    <button onclick="deleteCustomGroupRow(${idx})" class="px-2 py-1 rounded bg-rose-100 text-mario-red font-bold">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addCustomGroupRow() {
+            ensureGroupsState();
+            state.groups.push({ id: 'g_' + Date.now(), name: `第${state.groups.length + 1}組`, members: [] });
+            renderGroupEditorList();
+        }
+
+        function deleteCustomGroupRow(idx) {
+            state.groups.splice(idx, 1);
+            renderGroupEditorList();
+        }
+
+        function autoGroupBySeatingCols() {
+            const { rows, cols, seats } = state.seating;
+            const newGroups = [];
+            for (let c = 0; c < cols; c++) {
+                const members = [];
+                for (let r = 0; r < rows; r++) {
+                    const seat = seats[r * cols + c];
+                    if (seat && !seat.isAisle && seat.studentNum) {
+                        members.push(String(seat.studentNum));
+                    }
+                }
+                if (members.length > 0) {
+                    newGroups.push({ id: 'g_col_' + c, name: `第${newGroups.length + 1}排`, members });
+                }
+            }
+            if (newGroups.length > 0) {
+                state.groups = newGroups;
+                renderGroupEditorList();
+                showToast('已依目前座位表直排自動產生分組！請按「儲存分組設定」', 'info');
+            }
+        }
+
+        function saveCustomGroups() {
+            const nameInputs = document.querySelectorAll('[data-g-name]');
+            const memberInputs = document.querySelectorAll('[data-g-members]');
+            const updated = [];
+            nameInputs.forEach((inp, i) => {
+                const name = inp.value.trim() || `第${i + 1}組`;
+                const rawM = memberInputs[i]?.value || '';
+                const members = rawM.split(/[\s,，、;；]+/).map(s => s.replace(/[^\d]/g, '')).filter(Boolean);
+                updated.push({ id: 'g_' + i, name, members });
+            });
+            state.groups = updated;
+            saveState();
+            renderBgmGroupsBar();
+            document.getElementById('bgm-group-editor').classList.add('hidden');
+            showToast('已儲存組別分組設定！', 'success');
+        }
+
+        function openBatchGrowthActionModal(mode, selectAllWholeClass = false) {
             if (!checkPermission(mode)) return;
             activeBatchMode = mode;
-            const titles = { positive: '⭐ 多人集體亮點加點', deduct: '🪙 多人集體平時扣點', habit: '🔔 多人集體習慣提醒' };
+            const titles = {
+                positive: selectAllWholeClass ? '🌟 全班集體亮點加點' : '⭐ 多人 / 組別亮點加點',
+                deduct: '🪙 多人 / 組別平時扣點',
+                habit: '🔔 多人 / 組別習慣提醒'
+            };
             document.getElementById('bgm-title').textContent = titles[mode];
+            document.getElementById('bgm-group-editor').classList.add('hidden');
+            renderBgmGroupsBar();
+
             document.getElementById('bgm-students-grid').innerHTML = state.students.map(s => `
                 <label class="flex items-center gap-1.5 p-1.5 rounded bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:bg-amber-50">
-                    <input type="checkbox" class="bgm-student-chk w-3.5 h-3.5" value="${s.num}">
+                    <input type="checkbox" onchange="updateBgmSelectedCount()" class="bgm-student-chk w-3.5 h-3.5" value="${s.num}" ${selectAllWholeClass ? 'checked' : ''}>
                     <span class="truncate">${s.num} ${escapeHtml(s.name)}</span>
                 </label>
             `).join('');
+            updateBgmSelectedCount();
 
             const list = state.presets[mode];
             document.getElementById('bgm-presets-grid').innerHTML = list.map((p, idx) => `
@@ -2898,44 +3078,63 @@
                     <div class="text-[11px] text-slate-600 mt-0.5">${mode === 'habit' ? '軌道 ' + p.track : (mode === 'positive' ? '+' + p.points : '-' + p.points)}</div>
                 </button>
             `).join('');
+
+            document.getElementById('bgm-custom-row').classList.toggle('hidden', mode === 'habit');
+            document.getElementById('bgm-custom-label').value = '';
             openModal('batch-growth-modal');
         }
 
         function toggleAllBatchStudents(checked) {
             document.querySelectorAll('.bgm-student-chk').forEach(c => c.checked = checked);
+            updateBgmSelectedCount();
+        }
+
+        function executeCustomBatchGrowth() {
+            const selected = Array.from(document.querySelectorAll('.bgm-student-chk:checked')).map(c => c.value);
+            if (selected.length === 0) {
+                showToast('請先勾選至少一位學生或點選組別！', 'warn');
+                return;
+            }
+            const label = document.getElementById('bgm-custom-label').value.trim() || (activeBatchMode === 'positive' ? '全班/小組表揚加點' : '集體扣點');
+            const pts = Math.max(1, parseInt(document.getElementById('bgm-custom-pts').value, 10) || 1);
+            applyBatchGrowthToList(selected, label, pts);
         }
 
         function executeBatchGrowth(presetIdx) {
             const selected = Array.from(document.querySelectorAll('.bgm-student-chk:checked')).map(c => c.value);
             if (selected.length === 0) {
-                showToast('請先勾選至少一位學生！', 'warn');
+                showToast('請先勾選至少一位學生或點選組別！', 'warn');
                 return;
             }
             const item = state.presets[activeBatchMode][presetIdx];
             if (!item) return;
+            applyBatchGrowthToList(selected, item.label, item.points, item.track);
+        }
 
+        function applyBatchGrowthToList(selected, label, points, track = 'C') {
             let triggeredNames = [];
             selected.forEach(num => {
                 const s = findStudent(num);
                 if (!s) return;
                 if (activeBatchMode === 'positive') {
-                    s.points += item.points;
-                    addTimeline(s.num, 'positive', item.label, item.points);
+                    s.points += points;
+                    addTimeline(s.num, 'positive', label, points);
                 } else if (activeBatchMode === 'deduct') {
-                    if (state.config.allowNegative || s.points >= item.points) {
-                        s.points -= item.points;
-                        addTimeline(s.num, 'deduct', item.label, -item.points);
+                    if (state.config.allowNegative || s.points >= points) {
+                        s.points -= points;
+                        addTimeline(s.num, 'deduct', label, -points);
                     }
                 } else if (activeBatchMode === 'habit') {
-                    s.tracks[item.track] = (s.tracks[item.track] || 0) + 1;
-                    addTimeline(s.num, 'habit', `軌道${item.track}｜${item.label} (${s.tracks[item.track]}/${state.config.habitThreshold})`, 0);
-                    if (s.tracks[item.track] >= state.config.habitThreshold) triggeredNames.push(s.name);
+                    s.tracks[track] = (s.tracks[track] || 0) + 1;
+                    addTimeline(s.num, 'habit', `軌道${track}｜${label} (${s.tracks[track]}/${state.config.habitThreshold})`, 0);
+                    if (s.tracks[track] >= state.config.habitThreshold) triggeredNames.push(s.name);
                 }
             });
             saveState();
             closeModal('batch-growth-modal');
             renderGrowthCards();
-            showToast(`已為 ${selected.length} 位同學完成「${item.label}」登記！` + (triggeredNames.length ? `（${triggeredNames.join('、')} 已達修煉門檻）` : ''), 'success');
+            const isWholeClass = selected.length === state.students.length;
+            showToast(`已為${isWholeClass ? '全班' : ''} ${selected.length} 位同學完成「${label}」登記！` + (triggeredNames.length ? `（${triggeredNames.join('、')} 已達修煉門檻）` : ''), 'success');
         }
 
         // ======================== TAB 2: SEATING CHART ========================
