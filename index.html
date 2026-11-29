@@ -265,31 +265,32 @@
                             ⏳ 等待自動結算加點
                         </span>
                         <button onclick="manualTriggerMorningBonus()" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
-                            <i class="fa-solid fa-bolt mr-1"></i> 立即結算今日準時獎勵
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stats Bar -->
-            <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFFBEB]">
-                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-                    <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border-2 border-mario-ink">⭐ 準時：<span id="stat-checkin-ontime">0</span></span>
-                    <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 border-2 border-mario-ink">⏰ 遲到：<span id="stat-checkin-late">0</span></span>
-                    <span class="px-2.5 py-1 rounded bg-sky-100 text-sky-900 border-2 border-mario-ink">📝 請假：<span id="stat-checkin-leave">0</span></span>
-                    <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 border-2 border-mario-ink">❓ 未到：<span id="stat-checkin-absent">0</span></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportCheckinCSV()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
-                        <i class="fa-solid fa-file-excel mr-1"></i> 匯出打卡 Excel (CSV)
-                    </button>
-                    <button onclick="resetTodayCheckins()" class="px-3 py-1.5 rounded bg-white text-mario-red hover:bg-rose-50 border-2 border-mario-ink font-bold text-xs transition">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> 重置今日打卡
+                    <button onclick="manualTriggerMorningBonus()" id="btn-checkin-bonus" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
+                        <i class="fa-solid fa-bolt mr-1"></i> 立即結算今日準時獎勵
                     </button>
                 </div>
             </div>
+        </div>
 
-            <!-- Check-in Grid -->
+        <!-- Stats Bar -->
+        <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFFBEB]">
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border-2 border-mario-ink">⭐ 準時：<span id="stat-checkin-ontime">0</span></span>
+                <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 border-2 border-mario-ink">⏰ 遲到：<span id="stat-checkin-late">0</span></span>
+                <span class="px-2.5 py-1 rounded bg-sky-100 text-sky-900 border-2 border-mario-ink">📝 請假：<span id="stat-checkin-leave">0</span></span>
+                <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 border-2 border-mario-ink">❓ 未到：<span id="stat-checkin-absent">0</span></span>
+            </div>
+            <div id="checkin-admin-actions" class="flex flex-wrap items-center gap-2">
+                <button onclick="exportCheckinCSV()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
+                    <i class="fa-solid fa-file-excel mr-1"></i> 匯出打卡 Excel (CSV)
+                </button>
+                <button onclick="resetTodayCheckins()" class="px-3 py-1.5 rounded bg-white text-mario-red hover:bg-rose-50 border-2 border-mario-ink font-bold text-xs transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> 重置今日打卡
+                </button>
+            </div>
+        </div>
+
+        <!-- Check-in Grid -->
             <div id="checkin-students-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3"></div>
         </section>
 
@@ -312,9 +313,11 @@
                     <button id="btn-seat-perspective" onclick="toggleSeatingPerspective()" class="pixel-btn px-3 py-1.5 bg-mario-sky text-white font-pixel">
                         <i class="fa-solid fa-repeat mr-1"></i> 講台在上方（老師視角）
                     </button>
-                    <button onclick="autoFillSeatsByNumber()" class="pixel-btn px-3 py-1.5 bg-white text-mario-ink font-pixel">依座號填入</button>
-                    <button onclick="randomizeSeats()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel">🎲 隨機排位</button>
-                    <button onclick="window.print()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel">🖨️ 列印</button>
+                    <span id="seating-edit-controls" class="flex flex-wrap items-center gap-2">
+                        <button onclick="autoFillSeatsByNumber()" class="pixel-btn px-3 py-1.5 bg-white text-mario-ink font-pixel">依座號填入</button>
+                        <button onclick="randomizeSeats()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel">🎲 隨機排位</button>
+                        <button onclick="window.print()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel">🖨️ 列印</button>
+                    </span>
                 </div>
             </div>
 
@@ -341,7 +344,7 @@
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🧹 內外掃區打掃檢核與週薪發放</h2>
                     <p class="text-xs font-bold text-slate-600">外掃區需提早到校（週薪10點）；未達標可於扣薪欄個別扣除，一鍵發薪直接入帳總帳。</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <div id="cleaning-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <input type="text" id="cleaning-week-label" value="第1週" onchange="state.cleaning.weekLabel=this.value; saveState();" class="w-24 px-2.5 py-1.5 rounded border-2 border-mario-ink bg-white text-center font-black">
                     <button onclick="openBatchCleaningModal()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">📋 批次分配掃區</button>
                     <button onclick="checkAllCleaningWeek()" class="pixel-btn px-3 py-1.5 bg-emerald-100 text-emerald-900 font-pixel">✅ 本週全勤全勾</button>
@@ -353,7 +356,7 @@
             <div class="pixel-card p-4 bg-white space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="font-pixel font-black text-base text-mario-ink">🌳 外掃區（13人・需要提早到校・週薪 10 點）</h3>
-                    <button onclick="resetCleaningChecks('outer')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-xs font-bold hover:bg-slate-200">清除外掃勾選</button>
+                    <button id="btn-reset-outer-clean" onclick="resetCleaningChecks('outer')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-xs font-bold hover:bg-slate-200">清除外掃勾選</button>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-xs text-left border-collapse">
@@ -382,7 +385,7 @@
             <div class="pixel-card p-4 bg-white space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="font-pixel font-black text-base text-mario-ink">🏫 內掃區（14項）</h3>
-                    <div class="flex items-center gap-2 text-xs font-bold">
+                    <div id="inner-salary-controls" class="flex items-center gap-2 text-xs font-bold">
                         <span>統一內掃標準薪：</span>
                         <input type="number" id="inner-default-salary" value="5" min="0" class="w-14 px-1.5 py-1 border border-mario-ink rounded text-center font-black">
                         <button onclick="applyInnerDefaultSalary()" class="px-2.5 py-1 rounded bg-mario-gold border border-mario-ink">套用</button>
@@ -422,7 +425,7 @@
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🎖️ 班級幹部職務與週薪發放（目前共 <span id="officers-count">28</span> 項）</h2>
                     <p class="text-xs font-bold text-slate-600">支援直接修改職稱與任務說明、新增/刪除幹部職務，或一鍵匯入完整幹部名單與座號。</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <div id="officers-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <button onclick="addOfficerRow()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">+ 新增幹部職務</button>
                     <button onclick="openBatchOfficersModal()" class="pixel-btn px-3 py-1.5 bg-amber-200 text-mario-ink font-pixel">📥 一鍵匯入幹部名單</button>
                     <button onclick="payAllOfficersSalary()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-black">🪙 一鍵發放幹部週薪</button>
@@ -458,7 +461,7 @@
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🪙 全班金幣點數總帳</h2>
                     <p class="text-xs font-bold text-slate-600">彙整掃地週薪、幹部週薪、晨光打卡與成長能量站的所有點數餘額。</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <div id="bank-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <button onclick="openQuickPointsImportModal()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel">📥 快速匯入現有點數</button>
                     <button onclick="exportBankCSV()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel">📊 匯出總帳 CSV</button>
                 </div>
@@ -511,10 +514,10 @@
                     <button onclick="switchGrowthSubView('timeline')" id="gsub-timeline" class="gsub-btn font-pixel px-3 py-1.5 rounded text-xs font-bold bg-white text-mario-ink border-2 border-mario-ink hover:bg-amber-100">
                         <i class="fa-solid fa-clock-rotate-left mr-1 text-sky-600"></i> 每日時間軸
                     </button>
-                    <button onclick="exportHabitCSV()" class="font-pixel px-3 py-1.5 rounded text-xs font-bold bg-orange-200 text-mario-ink border-2 border-mario-ink hover:bg-orange-300 transition">
+                    <button onclick="exportHabitCSV()" id="btn-growth-export-habit" class="font-pixel px-3 py-1.5 rounded text-xs font-bold bg-orange-200 text-mario-ink border-2 border-mario-ink hover:bg-orange-300 transition">
                         <i class="fa-solid fa-file-excel mr-1"></i> 匯出習慣紀錄
                     </button>
-                    <button onclick="switchTab('settings')" class="font-pixel px-3 py-1.5 rounded text-xs font-bold bg-slate-800 text-white border-2 border-mario-ink hover:bg-slate-700 transition">
+                    <button onclick="switchTab('settings')" id="btn-growth-settings" class="font-pixel px-3 py-1.5 rounded text-xs font-bold bg-slate-800 text-white border-2 border-mario-ink hover:bg-slate-700 transition">
                         <i class="fa-solid fa-lock mr-1"></i> 班級設定與名單
                     </button>
                 </div>
@@ -522,8 +525,8 @@
 
             <!-- SUB-VIEW 1: 全班學生卡片 -->
             <div id="growth-sub-cards" class="space-y-4">
-                <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-white">
-                    <div class="flex flex-wrap items-center gap-2">
+                <div id="growth-batch-bar" class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-white">
+                    <div id="growth-batch-buttons" class="flex flex-wrap items-center gap-2">
                         <button onclick="openBatchGrowthActionModal('positive')" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs hover:brightness-105">
                             <i class="fa-solid fa-star mr-1"></i> 多人集體加點
                         </button>
@@ -580,10 +583,10 @@
                         <button onclick="document.getElementById('timeline-filter-date').value=''; renderGrowthTimeline();" class="px-2.5 py-1.5 rounded bg-slate-200 border-2 border-mario-ink text-xs font-bold hover:bg-slate-300">清除日期</button>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="exportHabitCSV()" class="pixel-btn px-3.5 py-1.5 bg-orange-300 text-mario-ink font-pixel font-bold text-xs">
+                        <button onclick="exportHabitCSV()" id="btn-tl-export-habit" class="pixel-btn px-3.5 py-1.5 bg-orange-300 text-mario-ink font-pixel font-bold text-xs">
                             <i class="fa-solid fa-file-excel mr-1"></i> 匯出習慣登記 Excel
                         </button>
-                        <button onclick="exportGrowthTimelineCSV()" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs">
+                        <button onclick="exportGrowthTimelineCSV()" id="btn-tl-export-all" class="pixel-btn px-3.5 py-1.5 bg-mario-greenLight text-white font-pixel font-bold text-xs">
                             <i class="fa-solid fa-file-csv mr-1"></i> 匯出全部時間軸
                         </button>
                     </div>
@@ -873,7 +876,7 @@
             </div>
 
             <!-- Modal Sub-tabs -->
-            <div class="flex border-b-2 border-mario-ink bg-[#FFFBEB] text-xs font-pixel font-bold">
+            <div id="sgm-subtabs-bar" class="flex border-b-2 border-mario-ink bg-[#FFFBEB] text-xs font-pixel font-bold">
                 <button onclick="switchSgmTab('positive')" id="sgm-tab-positive" class="flex-1 py-2.5 bg-emerald-100 text-emerald-900 border-r border-mario-ink">⭐ 亮點加點</button>
                 <button onclick="switchSgmTab('deduct')" id="sgm-tab-deduct" class="flex-1 py-2.5 hover:bg-amber-100 border-r border-mario-ink">🪙 平時扣點</button>
                 <button onclick="switchSgmTab('habit')" id="sgm-tab-habit" class="flex-1 py-2.5 hover:bg-orange-100 border-r border-mario-ink">🔔 習慣提醒</button>
@@ -936,7 +939,7 @@
 
                 <!-- Treasure Panel -->
                 <div id="sgm-panel-treasure" class="hidden space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded bg-amber-50 border-2 border-mario-ink">
+                    <div id="sgm-honor-wheel-bar" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded bg-amber-50 border-2 border-mario-ink">
                         <span class="text-xs font-bold">滿 <b id="sgm-honor-req">50</b> 點可兌換榮耀驚喜轉盤！</span>
                         <button onclick="triggerHonorWheelFromModal()" class="pixel-btn px-3 py-1.5 bg-mario-gold text-mario-ink font-pixel font-bold text-xs">
                             🎡 啟動榮耀驚喜轉盤
@@ -1692,9 +1695,38 @@
 
         // ======================== HEADER, ROLE & AUTH ========================
         function updateHeaderUI() {
-            document.getElementById('class-title-badge').innerHTML = `🌸 ${escapeHtml(state.config.className)} <i class="fa-solid fa-pen text-[10px] ml-0.5 text-slate-400"></i>`;
+            const isStudent = currentRole === 'student';
+            document.getElementById('class-title-badge').innerHTML = isStudent
+                ? `🌸 ${escapeHtml(state.config.className)}`
+                : `🌸 ${escapeHtml(state.config.className)} <i class="fa-solid fa-pen text-[10px] ml-0.5 text-slate-400"></i>`;
             document.getElementById('teacher-name-badge').textContent = `👩‍🏫 ${state.config.teacherName}`;
             document.getElementById('print-class-name').textContent = state.config.className;
+
+            // 隱藏小朋友預覽模式不需要的管理與匯出按鈕
+            const toggleHide = (id, hide) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', hide);
+            };
+            toggleHide('tab-settings', isStudent);
+            toggleHide('btn-public-mode', isStudent);
+            toggleHide('btn-checkin-bonus', isStudent);
+            toggleHide('checkin-admin-actions', isStudent);
+            toggleHide('seating-edit-controls', isStudent);
+            toggleHide('cleaning-admin-controls', isStudent);
+            toggleHide('btn-reset-outer-clean', isStudent);
+            toggleHide('inner-salary-controls', isStudent);
+            toggleHide('officers-admin-controls', isStudent);
+            toggleHide('bank-admin-controls', isStudent);
+            toggleHide('btn-growth-export-habit', isStudent);
+            toggleHide('btn-growth-settings', isStudent);
+            toggleHide('growth-batch-buttons', isStudent);
+            toggleHide('btn-tl-export-habit', isStudent);
+            toggleHide('btn-tl-export-all', isStudent);
+
+            const seatRowsInp = document.getElementById('seat-rows');
+            const seatColsInp = document.getElementById('seat-cols');
+            if (seatRowsInp && seatRowsInp.parentElement) seatRowsInp.parentElement.classList.toggle('hidden', isStudent);
+            if (seatColsInp && seatColsInp.parentElement) seatColsInp.parentElement.classList.toggle('hidden', isStudent);
 
             const roleBtn = document.getElementById('role-badge-desktop');
             if (currentRole === 'teacher') {
@@ -1766,20 +1798,26 @@
                     ? 'p-2.5 rounded border-2 border-mario-ink bg-mario-gold text-mario-ink text-center font-black shadow-[2px_2px_0_#1E293B]'
                     : 'p-2.5 rounded border-2 border-mario-ink bg-white text-slate-600 text-center';
             });
-            document.getElementById('role-pin-wrap').classList.toggle('hidden', role === 'student');
+            // 小朋友預覽模式同樣需要密碼驗證
+            document.getElementById('role-pin-wrap').classList.remove('hidden');
         }
 
         function confirmRoleSwitch() {
+            const pin = document.getElementById('role-pin-input').value.trim();
             if (pendingRoleTarget === 'student') {
-                currentRole = 'student';
-                closeModal('role-modal');
-                if (activeTab === 'settings') switchTab('growth');
-                updateHeaderUI();
-                renderAll();
-                showToast('已切換為「小朋友預覽模式（唯讀）」', 'info');
+                const studentPin = state.config.studentPin || '1234';
+                if (pin === studentPin || pin === state.config.teacherPin) {
+                    currentRole = 'student';
+                    closeModal('role-modal');
+                    if (activeTab === 'settings') switchTab('growth');
+                    updateHeaderUI();
+                    renderAll();
+                    showToast('已登入「小朋友預覽模式（唯讀）」', 'info');
+                } else {
+                    showToast('小朋友預覽密碼不正確！', 'error');
+                }
                 return;
             }
-            const pin = document.getElementById('role-pin-input').value.trim();
             if (pendingRoleTarget === 'teacher') {
                 if (pin === state.config.teacherPin) {
                     currentRole = 'teacher';
@@ -2330,8 +2368,12 @@
             // 渲染個人能量寶箱
             renderStudentTreasureList(s.num);
 
-            // 小朋友預覽模式直接開寶箱分頁
-            switchSgmTab(currentRole === 'student' ? 'treasure' : tab);
+            // 小朋友預覽模式隱藏登記分頁與轉盤啟動鈕，僅查看寶箱
+            const isStudent = currentRole === 'student';
+            document.getElementById('sgm-subtabs-bar').classList.toggle('hidden', isStudent);
+            document.getElementById('sgm-honor-wheel-bar').classList.toggle('hidden', isStudent);
+
+            switchSgmTab(isStudent ? 'treasure' : tab);
             openModal('student-growth-modal');
         }
 
@@ -2939,15 +2981,29 @@
 
             grid.innerHTML = displayIndices.map(idx => {
                 const seat = seats[idx] || { studentNum: '', isAisle: false };
+                const isStudent = currentRole === 'student';
                 if (seat.isAisle) {
                     return `
                         <div class="p-2 rounded border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center min-h-[76px] text-xs text-slate-400">
                             <span>走道/空位</span>
-                            <button onclick="toggleSeatAisle(${idx})" class="mt-1 text-[10px] underline hover:text-mario-ink no-print">恢復座位</button>
+                            ${!isStudent ? `<button onclick="toggleSeatAisle(${idx})" class="mt-1 text-[10px] underline hover:text-mario-ink no-print">恢復座位</button>` : ''}
                         </div>
                     `;
                 }
                 const s = findStudent(seat.studentNum);
+                if (isStudent) {
+                    return `
+                        <div class="p-2 rounded border-2 border-mario-ink bg-[#FFFBEB] shadow-[2px_2px_0_#1E293B] flex flex-col justify-between min-h-[74px]">
+                            <div class="flex items-center justify-between">
+                                <span class="px-1.5 py-0.5 rounded bg-mario-ink text-mario-gold font-arcade text-[10px]">${seat.studentNum || '-'}</span>
+                                <span class="text-sm">${s ? getStudentFlower(s.num) : ''}</span>
+                            </div>
+                            <div class="font-pixel font-black text-sm text-center text-mario-ink truncate mt-1">
+                                ${s ? escapeHtml(s.name) : '<span class="text-slate-300 text-xs">空座位</span>'}
+                            </div>
+                        </div>
+                    `;
+                }
                 return `
                     <div draggable="true" ondragstart="onSeatDragStart(${idx})" ondragover="onSeatDragOver(event)" ondragleave="onSeatDragLeave(event)" ondrop="onSeatDrop(event, ${idx})"
                         class="seat-card p-2 rounded border-2 border-mario-ink bg-[#FFFBEB] shadow-[2px_2px_0_#1E293B] flex flex-col justify-between min-h-[78px] cursor-move">
@@ -3029,9 +3085,29 @@
 
         function renderCleaningZone(zoneKey, tbodyId) {
             const rows = state.cleaning[zoneKey];
+            const isStudent = currentRole === 'student';
             document.getElementById(tbodyId).innerHTML = rows.map((row, idx) => {
                 const s = findStudent(row.studentNum);
                 const finalPay = Math.max(0, (Number(row.baseSalary) || 0) - (Number(row.deduct) || 0));
+                if (isStudent) {
+                    return `
+                        <tr class="hover:bg-amber-50/50">
+                            <td class="p-2">
+                                <div class="font-bold text-mario-ink">${escapeHtml(row.zone)}</div>
+                                ${row.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(row.note)}</div>` : ''}
+                            </td>
+                            <td class="p-2 text-center font-black">${escapeHtml(row.studentNum) || '-'}</td>
+                            <td class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
+                            ${[0,1,2,3,4].map(d => `
+                                <td class="p-2 text-center font-bold">${row.days[d] ? '✅' : '⬜'}</td>
+                            `).join('')}
+                            <td class="p-2 text-center font-bold">${row.baseSalary}</td>
+                            <td class="p-2 text-center font-bold text-mario-red">${row.deduct > 0 ? '-' + row.deduct : '0'}</td>
+                            <td class="p-2 font-arcade text-xs text-mario-green">${finalPay}</td>
+                            <td class="p-2 text-slate-600">${escapeHtml(row.remark) || '-'}</td>
+                        </tr>
+                    `;
+                }
                 return `
                     <tr class="hover:bg-amber-50/50">
                         <td class="p-2">
@@ -3167,10 +3243,26 @@
                 tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-400 font-bold">目前尚無幹部職務，請點擊上方「+ 新增幹部職務」或「一鍵匯入幹部名單」。</td></tr>';
                 return;
             }
+            const isStudent = currentRole === 'student';
 
             tbody.innerHTML = state.officers.map((off, idx) => {
                 const s = findStudent(off.studentNum);
                 const finalPay = Math.max(0, (Number(off.baseSalary) || 0) - (Number(off.deduct) || 0));
+                if (isStudent) {
+                    return `
+                        <tr class="hover:bg-amber-50/50">
+                            <td class="p-2 font-black text-mario-ink">${escapeHtml(off.title)}</td>
+                            <td class="p-2 text-slate-700">${escapeHtml(off.task)}</td>
+                            <td class="p-2 text-center font-black">${escapeHtml(off.studentNum) || '-'}</td>
+                            <td class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
+                            <td class="p-2 text-center font-bold">${off.baseSalary}</td>
+                            <td class="p-2 text-center font-bold text-mario-red">-${off.deduct}</td>
+                            <td class="p-2 text-center font-arcade text-xs text-mario-green">${finalPay}</td>
+                            <td class="p-2 text-slate-600">${escapeHtml(off.remark) || '-'}</td>
+                            <td class="p-2 text-center text-slate-300">-</td>
+                        </tr>
+                    `;
+                }
                 return `
                     <tr class="hover:bg-amber-50/50">
                         <td class="p-2">
@@ -3343,6 +3435,7 @@
 
         // ======================== TAB 5: CLASS BANK ========================
         function renderBankView() {
+            const isStudent = currentRole === 'student';
             const tbody = document.getElementById('bank-students-tbody');
             tbody.innerHTML = state.students.map(s => `
                 <tr class="hover:bg-amber-50/50">
@@ -3350,11 +3443,13 @@
                     <td class="p-2 font-bold text-mario-ink">${getStudentFlower(s.num)} ${escapeHtml(s.name)}</td>
                     <td class="p-2 text-right font-arcade text-sm ${s.points >= state.config.honorThreshold ? 'text-mario-green' : 'text-mario-ink'}">${s.points}</td>
                     <td class="p-2 text-center">
-                        <div class="inline-flex items-center gap-1">
-                            <button onclick="quickAdjustBankPoints('${s.num}', -1)" class="px-2 py-0.5 rounded bg-rose-100 text-mario-red font-black">-1</button>
-                            <button onclick="quickAdjustBankPoints('${s.num}', 1)" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-black">+1</button>
-                            <button onclick="quickAdjustBankPoints('${s.num}', 5)" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black">+5</button>
-                        </div>
+                        ${isStudent ? '<span class="text-slate-400">唯讀檢視</span>' : `
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="quickAdjustBankPoints('${s.num}', -1)" class="px-2 py-0.5 rounded bg-rose-100 text-mario-red font-black">-1</button>
+                                <button onclick="quickAdjustBankPoints('${s.num}', 1)" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-black">+1</button>
+                                <button onclick="quickAdjustBankPoints('${s.num}', 5)" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black">+5</button>
+                            </div>
+                        `}
                     </td>
                 </tr>
             `).join('');
