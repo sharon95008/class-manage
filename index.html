@@ -3633,8 +3633,9 @@
 
                 const embedScript = document.createElement('script');
                 embedScript.id = 'embedded-state-script';
-                // 安全編碼避免 </script> 提前截斷 HTML script 標籤
-                const safeJson = JSON.stringify(state).replace(/<\/script>/gi, '<' + '/script>');
+                // 使用動態 RegExp 避免 HTML 解析器誤將正則內的結束標籤當成外層 script 結尾
+                const closeScriptRe = new RegExp('</' + 'script>', 'gi');
+                const safeJson = JSON.stringify(state).replace(closeScriptRe, '<' + '/script>');
                 embedScript.textContent = `window.__EMBEDDED_CLASS_STATE__ = ${safeJson};`;
 
                 const head = cloneDoc.querySelector('head');
