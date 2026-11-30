@@ -356,7 +356,7 @@
             <!-- 外掃區 -->
             <div class="pixel-card p-4 bg-white space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-pixel font-black text-base text-mario-ink">🌳 外掃區（目前 <span id="outer-clean-count">13</span> 項・需要提早到校・週薪 10 點）</h3>
+                    <h3 class="font-pixel font-black text-base text-mario-ink">🌳 外掃區（目前 <span id="outer-clean-count">13</span> 項・需要提早到校・週薪 10 點｜可拖曳調整順序）</h3>
                     <div id="outer-clean-controls" class="flex flex-wrap items-center gap-2">
                         <button onclick="addCleaningRow('outer')" class="px-2.5 py-1 rounded bg-sky-100 border border-mario-ink text-xs font-bold hover:bg-sky-200">+ 新增外掃工作</button>
                         <button id="btn-reset-outer-clean" onclick="resetCleaningChecks('outer')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-xs font-bold hover:bg-slate-200">清除外掃勾選</button>
@@ -366,6 +366,7 @@
                     <table class="w-full text-xs text-left border-collapse">
                         <thead class="bg-amber-100 border-b-2 border-mario-ink font-bold">
                             <tr>
+                                <th class="p-2 w-8 text-center">排序</th>
                                 <th class="p-2 min-w-[170px]">掃區職務與說明（可直接修改）</th>
                                 <th class="p-2 w-16 text-center">座號</th>
                                 <th class="p-2 w-28">姓名</th>
@@ -389,7 +390,7 @@
             <!-- 內掃區 -->
             <div class="pixel-card p-4 bg-white space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-pixel font-black text-base text-mario-ink">🏫 內掃區（目前 <span id="inner-clean-count">14</span> 項）</h3>
+                    <h3 class="font-pixel font-black text-base text-mario-ink">🏫 內掃區（目前 <span id="inner-clean-count">14</span> 項｜可拖曳調整順序）</h3>
                     <div id="inner-salary-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                         <button onclick="addCleaningRow('inner')" class="px-2.5 py-1 rounded bg-sky-100 border border-mario-ink text-xs font-bold hover:bg-sky-200">+ 新增內掃工作</button>
                         <span>統一內掃標準薪：</span>
@@ -402,6 +403,7 @@
                     <table class="w-full text-xs text-left border-collapse">
                         <thead class="bg-sky-100 border-b-2 border-mario-ink font-bold">
                             <tr>
+                                <th class="p-2 w-8 text-center">排序</th>
                                 <th class="p-2 min-w-[170px]">掃區職務與說明（可直接修改）</th>
                                 <th class="p-2 w-16 text-center">座號</th>
                                 <th class="p-2 w-28">姓名</th>
@@ -430,7 +432,7 @@
             <div class="pixel-card p-4 bg-[#FFFBEB] flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🎖️ 班級幹部職務與週薪發放（目前共 <span id="officers-count">28</span> 項）</h2>
-                    <p class="text-xs font-bold text-slate-600">支援直接修改職稱、任務說明、座號與週薪，可隨時新增或刪除幹部職務，或一鍵匯入完整幹部名單。</p>
+                    <p class="text-xs font-bold text-slate-600">支援按住左側「⠿」上下拖曳排序、直接修改職稱與任務說明、新增或刪除幹部職務，或一鍵匯入完整幹部名單。</p>
                 </div>
                 <div id="officers-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <button onclick="addOfficerRow()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">+ 新增幹部職務</button>
@@ -443,6 +445,7 @@
                 <table class="w-full text-xs text-left border-collapse">
                     <thead class="bg-indigo-100 border-b-2 border-mario-ink font-bold">
                         <tr>
+                            <th class="p-2 w-8 text-center">排序</th>
                             <th class="p-2 w-28">幹部職稱</th>
                             <th class="p-2 min-w-[180px]">任務內容</th>
                             <th class="p-2 w-16 text-center">座號</th>
@@ -451,7 +454,7 @@
                             <th class="p-2 w-28 text-center">扣薪調整</th>
                             <th class="p-2 w-14 text-center">實領</th>
                             <th class="p-2 w-32">備註</th>
-                            <th class="p-2 w-24 text-center">排序 / 刪除</th>
+                            <th class="p-2 w-24 text-center">微調 / 刪除</th>
                         </tr>
                     </thead>
                     <tbody id="officers-tbody" class="divide-y divide-slate-200"></tbody>
@@ -1467,6 +1470,8 @@
         let pendingPinAllowedRoles = ['teacher'];
         let pendingChangePinTarget = 'teacher';
         let dragSourceIndex = null;
+        let dragCleanInfo = null;
+        let dragOfficerIndex = null;
         let selectedGateRole = 'teacher';
 
         // 轉盤執行狀態
@@ -3377,7 +3382,7 @@
             const rows = state.cleaning[zoneKey];
             const isStudent = currentRole === 'student';
             if (!rows.length) {
-                document.getElementById(tbodyId).innerHTML = `<tr><td colspan="13" class="p-4 text-center text-slate-400 font-bold">目前尚無工作項目，請點擊右上方「+ 新增${zoneKey === 'outer' ? '外掃' : '內掃'}工作」。</td></tr>`;
+                document.getElementById(tbodyId).innerHTML = `<tr><td colspan="14" class="p-4 text-center text-slate-400 font-bold">目前尚無工作項目，請點擊右上方「+ 新增${zoneKey === 'outer' ? '外掃' : '內掃'}工作」。</td></tr>`;
                 return;
             }
             document.getElementById(tbodyId).innerHTML = rows.map((row, idx) => {
@@ -3386,6 +3391,7 @@
                 if (isStudent) {
                     return `
                         <tr class="hover:bg-amber-50/50">
+                            <td class="p-2 text-center text-slate-300 font-bold">${idx + 1}</td>
                             <td class="p-2">
                                 <div class="font-bold text-mario-ink">${escapeHtml(row.zone)}</div>
                                 ${row.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(row.note)}</div>` : ''}
@@ -3404,7 +3410,15 @@
                     `;
                 }
                 return `
-                    <tr class="hover:bg-amber-50/50">
+                    <tr draggable="true"
+                        ondragstart="onCleanDragStart(event, '${zoneKey}', ${idx})"
+                        ondragover="onRowDragOver(event)"
+                        ondragleave="onRowDragLeave(event)"
+                        ondrop="onCleanDrop(event, '${zoneKey}', ${idx})"
+                        class="hover:bg-amber-50/50 transition-colors">
+                        <td class="p-2 text-center cursor-grab active:cursor-grabbing text-slate-400 hover:text-mario-ink select-none" title="按住上下拖曳調整順序">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </td>
                         <td class="p-2 space-y-1">
                             <input type="text" value="${escapeAttr(row.zone)}" onchange="updateCleaningField('${zoneKey}', ${idx}, 'zone', this.value)" placeholder="輸入掃區工作名稱..."
                                 class="w-full px-2 py-1 border border-slate-300 rounded font-bold text-mario-ink bg-white">
@@ -3412,10 +3426,12 @@
                                 class="w-full px-2 py-0.5 border border-slate-200 rounded text-[11px] text-slate-600 bg-slate-50/70">
                         </td>
                         <td class="p-2">
-                            <input type="text" value="${escapeAttr(row.studentNum)}" onchange="updateCleaningField('${zoneKey}', ${idx}, 'studentNum', this.value)"
+                            <input type="text" value="${escapeAttr(row.studentNum)}"
+                                oninput="previewCleaningStudentName('${zoneKey}', ${idx}, this.value)"
+                                onchange="updateCleaningField('${zoneKey}', ${idx}, 'studentNum', this.value)"
                                 class="w-14 px-1.5 py-1 border border-slate-300 rounded text-center font-black">
                         </td>
-                        <td class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
+                        <td id="clean-name-${zoneKey}-${idx}" class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
                         ${[0,1,2,3,4].map(d => `
                             <td class="p-2 text-center">
                                 <input type="checkbox" ${row.days[d] ? 'checked' : ''} onchange="toggleCleaningDay('${zoneKey}', ${idx}, ${d}, this.checked)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
@@ -3442,6 +3458,147 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        function previewCleaningStudentName(zoneKey, idx, val) {
+            const clean = String(val || '').trim();
+            const cell = document.getElementById(`clean-name-${zoneKey}-${idx}`);
+            if (!cell) return;
+            const s = findStudent(clean);
+            cell.innerHTML = s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>';
+        }
+
+        function updateCleaningField(zoneKey, idx, field, val) {
+            const row = state.cleaning[zoneKey]?.[idx];
+            if (!row) return;
+            row[field] = typeof val === 'string' ? val.trim() : val;
+            saveState();
+            renderCleaningTables();
+        }
+
+        function toggleCleaningDay(zoneKey, idx, dayIdx, checked) {
+            const row = state.cleaning[zoneKey]?.[idx];
+            if (!row) return;
+            row.days[dayIdx] = checked;
+            saveState();
+        }
+
+        function onRowDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('bg-amber-100');
+        }
+
+        function onRowDragLeave(e) {
+            e.currentTarget.classList.remove('bg-amber-100');
+        }
+
+        function onCleanDragStart(e, zoneKey, idx) {
+            if (e.target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) {
+                e.preventDefault();
+                return;
+            }
+            dragCleanInfo = { zoneKey, idx };
+        }
+
+        function onCleanDrop(e, targetZoneKey, targetIdx) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('bg-amber-100');
+            if (!dragCleanInfo) return;
+            const { zoneKey, idx } = dragCleanInfo;
+            dragCleanInfo = null;
+            if (zoneKey === targetZoneKey && idx === targetIdx) return;
+
+            const [moved] = state.cleaning[zoneKey].splice(idx, 1);
+            if (zoneKey !== targetZoneKey) {
+                moved.baseSalary = targetZoneKey === 'outer' ? 10 : (parseInt(document.getElementById('inner-default-salary')?.value, 10) || 5);
+            }
+            state.cleaning[targetZoneKey].splice(targetIdx, 0, moved);
+            saveState();
+            renderCleaningTables();
+            showToast(`已調整「${moved.zone}」順序！`, 'success');
+        }
+
+        function checkAllCleaningWeek() {
+            ['outer', 'inner'].forEach(k => {
+                state.cleaning[k].forEach(r => { r.days = [true, true, true, true, true]; });
+            });
+            saveState();
+            renderCleaningTables();
+            showToast('已將本週內外掃週一至週五全數勾選完成！', 'success');
+        }
+
+        function resetCleaningChecks(zoneKey) {
+            state.cleaning[zoneKey].forEach(r => {
+                r.days = [false, false, false, false, false];
+                r.deduct = 0;
+            });
+            saveState();
+            renderCleaningTables();
+            showToast(`已清除${zoneKey === 'outer' ? '外掃區' : '內掃區'}勾選與扣薪`, 'info');
+        }
+
+        function applyInnerDefaultSalary() {
+            const val = Math.max(0, parseInt(document.getElementById('inner-default-salary').value, 10) || 0);
+            state.cleaning.inner.forEach(r => { r.baseSalary = val; });
+            saveState();
+            renderCleaningTables();
+            showToast(`已將內掃區標準週薪統一設為 ${val} 點！`, 'success');
+        }
+
+        function payAllCleaningSalary() {
+            if (currentRole !== 'teacher') {
+                requirePinAuth(['teacher'], '教師發薪驗證', '發放全班掃地週薪需驗證教師 PIN 碼。', payAllCleaningSalaryConfirmed);
+                return;
+            }
+            openCustomConfirm('發放掃地週薪', `確定要發放「${state.cleaning.weekLabel}」全班內外掃地週薪嗎？`, payAllCleaningSalaryConfirmed);
+        }
+
+        function payAllCleaningSalaryConfirmed() {
+            let count = 0, totalPts = 0;
+            ['outer', 'inner'].forEach(k => {
+                state.cleaning[k].forEach(r => {
+                    const s = findStudent(r.studentNum);
+                    const pay = Math.max(0, (Number(r.baseSalary) || 0) - (Number(r.deduct) || 0));
+                    if (s && pay > 0) {
+                        s.points += pay;
+                        count++;
+                        totalPts += pay;
+                        addTimeline(s.num, 'positive', `${state.cleaning.weekLabel}「${r.zone}」打掃週薪`, pay);
+                    }
+                });
+            });
+            state.bankLogs.unshift({ time: getNowDateTimeStr(), text: `${state.cleaning.weekLabel} 掃地週薪發放（${count}人次，共 +${totalPts} 點）` });
+            saveState();
+            showToast(`🧹 已發放 ${count} 人次掃地週薪，共入帳 ${totalPts} 點！`, 'success');
+        }
+
+        function copyCleaningText() {
+            const lines = ['【外掃區】'];
+            state.cleaning.outer.forEach(r => lines.push(`${r.zone}：${getStudentLabel(r.studentNum)}`));
+            lines.push('\n【內掃區】');
+            state.cleaning.inner.forEach(r => lines.push(`${r.zone}：${getStudentLabel(r.studentNum)}`));
+            copyTextFallback(lines.join('\n'));
+        }
+
+        function applyBatchCleaning() {
+            const raw = document.getElementById('batch-cleaning-textarea').value.trim();
+            if (!raw) {
+                showToast('請先貼上要分配的座號！', 'warn');
+                return;
+            }
+            const tokens = raw.split(/[\s,，、;；]+/).map(t => t.replace(/[^\d]/g, '')).filter(Boolean);
+            const outerLen = state.cleaning.outer.length;
+            tokens.forEach((num, i) => {
+                if (i < outerLen) {
+                    state.cleaning.outer[i].studentNum = num;
+                } else if (state.cleaning.inner[i - outerLen]) {
+                    state.cleaning.inner[i - outerLen].studentNum = num;
+                }
+            });
+            saveState();
+            closeModal('batch-cleaning-modal');
+            renderCleaningTables();
+            showToast(`已依序分配 ${Math.min(tokens.length, outerLen + state.cleaning.inner.length)} 格掃區座號！`, 'success');
         }
 
         function addCleaningRow(zoneKey) {
@@ -3480,6 +3637,162 @@
                 hintEl.textContent = `依序貼上共 ${outerLen + innerLen} 個座號（以換行、逗號或空白分隔），前 ${outerLen} 個排入外掃區，後 ${innerLen} 個排入內掃區。`;
             }
             openModal('batch-cleaning-modal');
+        }
+
+        // ======================== TAB 4: OFFICERS ========================
+        function renderOfficersTable() {
+            const countEl = document.getElementById('officers-count');
+            if (countEl) countEl.textContent = state.officers.length;
+            const tbody = document.getElementById('officers-tbody');
+            const isStudent = currentRole === 'student';
+
+            if (!state.officers.length) {
+                tbody.innerHTML = '<tr><td colspan="10" class="p-4 text-center text-slate-400 font-bold">目前尚無幹部職務，請點擊右上方「+ 新增幹部職務」或「一鍵匯入幹部名單」。</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = state.officers.map((off, idx) => {
+                const s = findStudent(off.studentNum);
+                const finalPay = Math.max(0, (Number(off.baseSalary) || 0) - (Number(off.deduct) || 0));
+                if (isStudent) {
+                    return `
+                        <tr class="hover:bg-indigo-50/40">
+                            <td class="p-2 text-center text-slate-300 font-bold">${idx + 1}</td>
+                            <td class="p-2 font-black text-mario-ink">${escapeHtml(off.title)}</td>
+                            <td class="p-2 text-slate-600">${escapeHtml(off.task)}</td>
+                            <td class="p-2 text-center font-black">${escapeHtml(off.studentNum) || '-'}</td>
+                            <td class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
+                            <td class="p-2 text-center font-bold">${off.baseSalary}</td>
+                            <td class="p-2 text-center font-bold text-mario-red">${off.deduct > 0 ? '-' + off.deduct : '0'}</td>
+                            <td class="p-2 text-center font-arcade text-xs text-mario-green">${finalPay}</td>
+                            <td class="p-2 text-slate-500">${escapeHtml(off.remark) || '-'}</td>
+                            <td class="p-2 text-center text-slate-300">-</td>
+                        </tr>
+                    `;
+                }
+                return `
+                    <tr draggable="true"
+                        ondragstart="onOfficerDragStart(event, ${idx})"
+                        ondragover="onRowDragOver(event)"
+                        ondragleave="onRowDragLeave(event)"
+                        ondrop="onOfficerDrop(event, ${idx})"
+                        class="hover:bg-indigo-50/40 transition-colors">
+                        <td class="p-2 text-center cursor-grab active:cursor-grabbing text-slate-400 hover:text-mario-ink select-none" title="按住上下拖曳調整順序">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </td>
+                        <td class="p-2">
+                            <input type="text" value="${escapeAttr(off.title)}" onchange="updateOfficerField(${idx}, 'title', this.value)"
+                                class="w-full px-2 py-1 border border-slate-300 rounded font-black text-mario-ink bg-white">
+                        </td>
+                        <td class="p-2">
+                            <input type="text" value="${escapeAttr(off.task)}" onchange="updateOfficerField(${idx}, 'task', this.value)" placeholder="輸入任務內容..."
+                                class="w-full px-2 py-1 border border-slate-200 rounded text-xs text-slate-700 bg-white">
+                        </td>
+                        <td class="p-2">
+                            <input type="text" value="${escapeAttr(off.studentNum)}"
+                                oninput="previewOfficerStudentName(${idx}, this.value)"
+                                onchange="updateOfficerField(${idx}, 'studentNum', this.value)"
+                                class="w-14 px-1.5 py-1 border border-slate-300 rounded text-center font-black">
+                        </td>
+                        <td id="officer-name-${idx}" class="p-2 font-bold text-mario-ink">${s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>'}</td>
+                        <td class="p-2">
+                            <input type="number" value="${off.baseSalary}" min="0" onchange="updateOfficerField(${idx}, 'baseSalary', Number(this.value))"
+                                class="w-14 px-1 py-1 border border-slate-300 rounded text-center font-bold">
+                        </td>
+                        <td class="p-2 text-center">
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="adjustOfficerDeduct(${idx}, -1)" class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-bold">-1</button>
+                                <span class="w-7 text-center font-bold text-mario-red">${off.deduct || 0}</span>
+                                <button onclick="adjustOfficerDeduct(${idx}, 1)" class="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 font-bold text-mario-red">+1</button>
+                            </div>
+                        </td>
+                        <td class="p-2 text-center font-arcade text-xs text-mario-green">${finalPay}</td>
+                        <td class="p-2">
+                            <input type="text" value="${escapeAttr(off.remark)}" onchange="updateOfficerField(${idx}, 'remark', this.value)" placeholder="備註..."
+                                class="w-full px-2 py-1 border border-slate-200 rounded text-xs">
+                        </td>
+                        <td class="p-2 text-center whitespace-nowrap">
+                            <button onclick="moveOfficerRow(${idx}, -1)" title="上移" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↑</button>
+                            <button onclick="moveOfficerRow(${idx}, 1)" title="下移" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↓</button>
+                            <button onclick="deleteOfficerRow(${idx})" title="刪除幹部" class="px-2 py-1 rounded bg-rose-50 text-mario-red hover:bg-rose-100 font-bold">刪除</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function previewOfficerStudentName(idx, val) {
+            const clean = String(val || '').trim();
+            const cell = document.getElementById(`officer-name-${idx}`);
+            if (!cell) return;
+            const s = findStudent(clean);
+            cell.innerHTML = s ? `${getStudentFlower(s.num)} ${escapeHtml(s.name)}` : '<span class="text-slate-300">未指派</span>';
+        }
+
+        function updateOfficerField(idx, field, val) {
+            const off = state.officers[idx];
+            if (!off) return;
+            off[field] = typeof val === 'string' ? val.trim() : val;
+            saveState();
+            renderOfficersTable();
+        }
+
+        function addOfficerRow() {
+            state.officers.push({
+                id: 'off_' + Date.now(),
+                title: '新幹部職務',
+                baseSalary: 5,
+                task: '請輸入幹部任務說明',
+                studentNum: '',
+                deduct: 0,
+                remark: ''
+            });
+            saveState();
+            renderOfficersTable();
+            showToast('已新增一筆幹部職務，可直接編輯職稱、任務與座號！', 'success');
+        }
+
+        function deleteOfficerRow(idx) {
+            const off = state.officers[idx];
+            if (!off) return;
+            openCustomConfirm('刪除幹部職務', `確定要刪除「${off.title}」這項幹部職務嗎？`, () => {
+                state.officers.splice(idx, 1);
+                saveState();
+                renderOfficersTable();
+                showToast(`已刪除幹部「${off.title}」`, 'info');
+            });
+        }
+
+        function moveOfficerRow(idx, dir) {
+            const target = idx + dir;
+            if (target < 0 || target >= state.officers.length) return;
+            const [moved] = state.officers.splice(idx, 1);
+            state.officers.splice(target, 0, moved);
+            saveState();
+            renderOfficersTable();
+        }
+
+        function onOfficerDragStart(e, idx) {
+            if (e.target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) {
+                e.preventDefault();
+                return;
+            }
+            dragOfficerIndex = idx;
+        }
+
+        function onOfficerDrop(e, targetIdx) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('bg-amber-100');
+            if (dragOfficerIndex === null || dragOfficerIndex === targetIdx) {
+                dragOfficerIndex = null;
+                return;
+            }
+            const [moved] = state.officers.splice(dragOfficerIndex, 1);
+            state.officers.splice(targetIdx, 0, moved);
+            dragOfficerIndex = null;
+            saveState();
+            renderOfficersTable();
+            showToast(`已調整幹部「${moved.title}」順序！`, 'success');
         }
 
         function adjustOfficerDeduct(idx, delta) {
