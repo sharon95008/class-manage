@@ -217,8 +217,14 @@
                     <button onclick="openRoleSwitchModal()" id="role-badge-desktop" title="點擊切換老師／小老師／小朋友預覽模式或修改密碼" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-mario-greenLight text-white border-2 border-mario-ink shadow-[2px_2px_0_#1E293B] hover:brightness-105 transition">
                         <i class="fa-solid fa-user-shield"></i> <span class="hidden sm:inline">老師模式</span>
                     </button>
+                    <button onclick="toggleSoundEffects()" id="btn-sound-toggle" title="開啟或靜音加扣分音效" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition">
+                        <i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>
+                    </button>
                     <button onclick="togglePublicProjection()" id="btn-public-mode" title="切換教室大螢幕公開投影模式（隱藏習慣提醒與修煉任務）" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-sky-100 text-mario-ink border-2 border-mario-ink hover:bg-sky-200 transition">
                         <i class="fa-solid fa-tv"></i> <span class="hidden xl:inline">投影：關</span>
+                    </button>
+                    <button onclick="toggleSoundMute()" id="btn-sound-toggle" title="開啟或靜音系統像素音效（加分、扣分、轉盤音效）" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition">
+                        <i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>
                     </button>
                     <button onclick="lockAppScreen()" title="一鍵鎖定畫面並登出，保護班級隱私" class="flex items-center gap-1 px-2 py-1 rounded text-xs font-bold bg-rose-100 text-mario-red border-2 border-mario-ink hover:bg-rose-200 transition">
                         <i class="fa-solid fa-lock"></i> <span class="hidden xl:inline">鎖定</span>
@@ -359,7 +365,8 @@
                     <h3 class="font-pixel font-black text-base text-mario-ink">🌳 外掃區（目前 <span id="outer-clean-count">13</span> 項・需要提早到校・週薪 10 點｜可拖曳調整順序）</h3>
                     <div id="outer-clean-controls" class="flex flex-wrap items-center gap-2">
                         <button onclick="addCleaningRow('outer')" class="px-2.5 py-1 rounded bg-sky-100 border border-mario-ink text-xs font-bold hover:bg-sky-200">+ 新增外掃工作</button>
-                        <button id="btn-reset-outer-clean" onclick="resetCleaningChecks('outer')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-xs font-bold hover:bg-slate-200">清除外掃勾選</button>
+                        <button id="btn-reset-outer-clean" onclick="checkZoneAllCleaning('outer')" class="px-2.5 py-1 rounded bg-emerald-100 border border-mario-ink text-xs font-bold hover:bg-emerald-200">外掃一鍵全勾</button>
+                        <button onclick="resetCleaningChecks('outer')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-xs font-bold hover:bg-slate-200">全部取消勾選</button>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
@@ -393,10 +400,11 @@
                     <h3 class="font-pixel font-black text-base text-mario-ink">🏫 內掃區（目前 <span id="inner-clean-count">14</span> 項｜可拖曳調整順序）</h3>
                     <div id="inner-salary-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                         <button onclick="addCleaningRow('inner')" class="px-2.5 py-1 rounded bg-sky-100 border border-mario-ink text-xs font-bold hover:bg-sky-200">+ 新增內掃工作</button>
+                        <button onclick="checkZoneAllCleaning('inner')" class="px-2.5 py-1 rounded bg-emerald-100 border border-mario-ink text-xs font-bold hover:bg-emerald-200">內掃一鍵全勾</button>
                         <span>統一內掃標準薪：</span>
                         <input type="number" id="inner-default-salary" value="5" min="0" class="w-14 px-1.5 py-1 border border-mario-ink rounded text-center font-black">
                         <button onclick="applyInnerDefaultSalary()" class="px-2.5 py-1 rounded bg-mario-gold border border-mario-ink">套用</button>
-                        <button onclick="resetCleaningChecks('inner')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 hover:bg-slate-200">清除內掃勾選</button>
+                        <button onclick="resetCleaningChecks('inner')" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 hover:bg-slate-200">全部取消勾選</button>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
@@ -518,6 +526,9 @@
                     <button onclick="switchGrowthSubView('cards')" id="gsub-cards" class="gsub-btn font-pixel px-3 py-1.5 rounded text-xs font-bold bg-mario-red text-white border-2 border-mario-ink shadow-[2px_2px_0_#1E293B]">
                         <i class="fa-solid fa-table-cells-large mr-1"></i> 全班預覽與登記
                     </button>
+                    <button onclick="switchGrowthSubView('leaderboard')" id="gsub-leaderboard" class="gsub-btn font-pixel px-3 py-1.5 rounded text-xs font-bold bg-white text-mario-ink border-2 border-mario-ink hover:bg-amber-100">
+                        <i class="fa-solid fa-trophy mr-1 text-amber-500"></i> 本週加分排行
+                    </button>
                     <button onclick="switchGrowthSubView('treasures')" id="gsub-treasures" class="gsub-btn font-pixel px-3 py-1.5 rounded text-xs font-bold bg-white text-mario-ink border-2 border-mario-ink hover:bg-amber-100">
                         <i class="fa-solid fa-box-open mr-1 text-amber-500"></i> 全班能量寶箱
                     </button>
@@ -556,6 +567,48 @@
                 </div>
 
                 <div id="growth-students-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- SUB-VIEW 1.5: 本週加分排行榜 (WEEKLY LEADERBOARD) -->
+            <div id="growth-sub-leaderboard" class="hidden space-y-4">
+                <div class="pixel-card p-4 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#FFFBEB] via-amber-50 to-white">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-pixel text-lg font-black text-mario-ink">🏆 本週加分最多榮耀排行榜</h3>
+                            <span id="weekly-range-badge" class="px-2.5 py-0.5 rounded bg-mario-sky text-white border-2 border-mario-ink text-xs font-bold"></span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-600 mt-1">自動統計本週（週一～週日）每位同學累積獲得的正向加分總和（同分並列名次）。</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white border-2 border-mario-ink text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="lb-exclude-salary" onchange="renderWeeklyLeaderboard()" class="w-4 h-4 accent-amber-600">
+                            僅計課堂與打卡表現（排除掃區/幹部週薪）
+                        </label>
+                        <button onclick="rewardWeeklyTopPlayers()" id="btn-reward-weekly-top" class="pixel-btn px-3.5 py-1.5 bg-mario-gold text-mario-ink font-pixel font-black text-xs hover:brightness-105">
+                            👑 頒發本週前三名加點
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 前三名榮耀頒獎台 -->
+                <div id="weekly-podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+                <!-- 完整本週加分排名表 -->
+                <div class="pixel-card p-4 bg-white overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead class="bg-amber-100 border-b-2 border-mario-ink font-bold">
+                            <tr>
+                                <th class="p-2.5 w-20 text-center">本週名次</th>
+                                <th class="p-2.5 w-16 text-center">座號</th>
+                                <th class="p-2.5">學生姓名</th>
+                                <th class="p-2.5 text-center">本週加分次數</th>
+                                <th class="p-2.5 text-right">本週累計加分</th>
+                                <th class="p-2.5 text-right">目前總金幣</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weekly-leaderboard-tbody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- SUB-VIEW 2: 全班能量寶箱 -->
@@ -1262,7 +1315,7 @@
         // 預設 28 項班級幹部
         function createDefaultOfficers() {
             const raw = [
-                ['班長', 2, '1. 升旗、科任課帶隊與整隊 2. 協助老師管理班級的事務'],
+                ['班長', 12, '1. 升旗、科任課帶隊與整隊 2. 協助老師管理班級的事務'],
                 ['副班長', 10, '1. 協助班長處理班級事務 2. 統計全班榮譽章'],
                 ['學藝長', 10, '1. 進行教室布置 2. 督導收發作業 3. 督導科任長填寫回饋表'],
                 ['小秘書-1', 10, '1. 老師第一助理'],
@@ -1331,7 +1384,7 @@
                 zone: name,
                 note: '需要提早到校',
                 studentNum: String(i + 1),
-                days: [false, false, false, false, false],
+                days: [true, true, true, true, true],
                 baseSalary: 10,
                 deduct: 0,
                 remark: ''
@@ -1341,7 +1394,7 @@
                 zone: r[0],
                 note: r[1],
                 studentNum: String(i + 14),
-                days: [false, false, false, false, false],
+                days: [true, true, true, true, true],
                 baseSalary: 5,
                 deduct: 0,
                 remark: ''
@@ -1461,6 +1514,8 @@
         let state = null;
         let currentRole = 'teacher'; // 'teacher' | 'helper' | 'student'
         let publicProjection = false;
+        let soundEnabled = true;
+        let audioCtx = null;
         let activeTab = 'checkin';
         let activeGrowthSubView = 'cards';
         let activeModalStudentNum = null;
@@ -1483,6 +1538,111 @@
             currentAngle: 0,
             lastTreasureId: null
         };
+
+        // ======================== PIXEL SOUND ENGINE (Web Audio API) ========================
+        function getAudioContext() {
+            if (!soundEnabled) return null;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function playTone(ctx, freq, startTime, duration, type = 'square', volume = 0.12, endFreq = null) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            if (endFreq !== null) {
+                osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), startTime + duration);
+            }
+            gain.gain.setValueAtTime(volume, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.01);
+        }
+
+        // 1. 加分上揚音效（瑪莉歐吃金幣 B5 -> E6 / 全班華麗上揚音階）
+        function playSoundPositive(isBig = false) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (isBig) {
+                // 全班加點 / 發薪：歡樂三音上揚
+                playTone(ctx, 659.25, now, 0.09, 'square', 0.11);          // E5
+                playTone(ctx, 880.00, now + 0.08, 0.09, 'square', 0.11);   // A5
+                playTone(ctx, 1318.51, now + 0.16, 0.28, 'square', 0.13);  // E6
+            } else {
+                // 單人加分 / 打卡：經典金幣上揚音效
+                playTone(ctx, 987.77, now, 0.08, 'square', 0.11);          // B5
+                playTone(ctx, 1318.51, now + 0.075, 0.26, 'square', 0.12); // E6
+            }
+        }
+
+        // 2. 扣分／習慣提醒喪氣下行音效
+        function playSoundSad() {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            playTone(ctx, 392.00, now, 0.14, 'triangle', 0.18, 349.23);        // G4 -> F4
+            playTone(ctx, 329.63, now + 0.15, 0.16, 'triangle', 0.18, 293.66); // E4 -> D4
+            playTone(ctx, 261.63, now + 0.32, 0.34, 'sawtooth', 0.11, 146.83); // C4 滑落低音
+        }
+
+        // 3. 轉盤旋轉刺激滴答音效（每次指針越過扇形邊界觸發）
+        function playWheelTick(progressRatio = 0.5) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            // 越接近停止，音調越緊張清晰
+            const pitch = 520 + progressRatio * 340;
+            playTone(ctx, pitch, now, 0.035, 'square', 0.09, pitch * 0.75);
+        }
+
+        // 4. 轉盤開獎結果音效
+        function playWheelResult(isHonor) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (isHonor) {
+                // 榮耀驚喜轉盤：勝利上揚號角
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                const times = [0, 0.09, 0.18, 0.28, 0.44, 0.54];
+                const durs  = [0.08, 0.08, 0.09, 0.14, 0.09, 0.35];
+                notes.forEach((f, i) => playTone(ctx, f, now + times[i], durs[i], 'square', 0.12));
+            } else {
+                // 習慣修煉轉盤：懸疑低沉揭示音
+                playTone(ctx, 440.00, now, 0.14, 'triangle', 0.16);
+                playTone(ctx, 369.99, now + 0.15, 0.14, 'triangle', 0.16);
+                playTone(ctx, 293.66, now + 0.30, 0.36, 'sawtooth', 0.11, 220.00);
+            }
+        }
+
+        function toggleSoundMute() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound-toggle');
+            if (btn) {
+                btn.innerHTML = soundEnabled
+                    ? '<i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>'
+                    : '<i class="fa-solid fa-volume-xmark text-mario-red"></i> <span class="hidden xl:inline">音效：關</span>';
+                btn.className = soundEnabled
+                    ? 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition'
+                    : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-slate-200 text-slate-600 border-2 border-mario-ink hover:bg-slate-300 transition';
+            }
+            if (soundEnabled) {
+                playSoundPositive(false);
+                showToast('🔊 已開啟系統像素音效！', 'info');
+            } else {
+                showToast('🔇 已靜音系統音效', 'info');
+            }
+        }
 
         // ======================== UTILITIES ========================
         function getTodayStr() {
@@ -1572,6 +1732,12 @@
             const today = getTodayStr();
             if (!state.checkins || state.checkins.date !== today) {
                 state.checkins = { date: today, records: {}, rewarded: false };
+            }
+
+            // 確保班長預設週薪同步為 12 點（若仍維持舊預設 2 點）
+            if (Array.isArray(state.officers)) {
+                const leader = state.officers.find(o => o.title === '班長' && Number(o.baseSalary) === 2);
+                if (leader) leader.baseSalary = 12;
             }
         }
 
@@ -1753,6 +1919,47 @@
             document.body.removeChild(ta);
         }
 
+        // ======================== SOUND EFFECTS ENGINE (WEB AUDIO SYNTH) ========================
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playToneNote(ctx, freq, startTime, duration, type = 'square', volume = 0.14) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.02);
+        }
+
+        // 加分上揚音效（瑪莉歐金幣 + 上揚三連音）
+        function playGainSound() {
+            playSoundPositive(false);
+        }
+
+        function playLossSound() {
+            playSoundSad();
+        }
+
+        function toggleSoundEffects() {
+            toggleSoundMute();
+        }
+
         // ======================== HEADER, ROLE & AUTH ========================
         function updateHeaderUI() {
             const isStudent = currentRole === 'student';
@@ -1782,6 +1989,7 @@
             toggleHide('growth-batch-buttons', isStudent);
             toggleHide('btn-tl-export-habit', isStudent);
             toggleHide('btn-tl-export-all', isStudent);
+            toggleHide('btn-reward-weekly-top', isStudent);
 
             const seatRowsInp = document.getElementById('seat-rows');
             const seatColsInp = document.getElementById('seat-cols');
@@ -1805,6 +2013,16 @@
             pubBtn.className = publicProjection
                 ? 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-mario-red text-white border-2 border-mario-ink shadow-[2px_2px_0_#1E293B]'
                 : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-sky-100 text-mario-ink border-2 border-mario-ink hover:bg-sky-200';
+
+            const sndBtn = document.getElementById('btn-sound-toggle');
+            if (sndBtn) {
+                sndBtn.innerHTML = soundEnabled
+                    ? '<i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>'
+                    : '<i class="fa-solid fa-volume-xmark"></i> <span class="hidden xl:inline">音效：關</span>';
+                sndBtn.className = soundEnabled
+                    ? 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition'
+                    : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-slate-200 text-slate-500 border-2 border-mario-ink hover:bg-slate-300 transition';
+            }
 
             const pendingStudents = new Set(state.treasures.filter(t => t.kind === 'habit' && t.status === 'active').map(t => t.studentNum));
             const badge = document.getElementById('pending-cultivation-badge');
@@ -2278,6 +2496,8 @@
             addTimeline(num, 'checkin', onTime ? `晨光準時打卡 (${nowTime})` : `晨光遲到打卡 (${nowTime})`, 0);
             saveState();
             renderCheckinView();
+            if (onTime) playSoundPositive(false);
+            else playSoundSad();
             showToast(`${getStudentFlower(num)} ${s.name} 小花苞綻放啦！（${onTime ? '準時打卡' : '遲到打卡'} ${nowTime}）`, onTime ? 'success' : 'warn');
         }
 
@@ -2301,6 +2521,7 @@
             saveState();
             if (activeTab === 'checkin') renderCheckinView();
             if (count > 0 || !isAuto) {
+                if (count > 0) playGainSound();
                 showToast(`☀️ 晨光結算完成！共為 ${count} 位準時打卡的小朋友加 +${bonus} 點！`, 'success');
             }
         }
@@ -2350,8 +2571,9 @@
         // ======================== TAB 1: GROWTH ENERGY STATION ========================
         function switchGrowthSubView(sub) {
             activeGrowthSubView = sub;
-            ['cards', 'treasures', 'timeline'].forEach(k => {
-                document.getElementById('growth-sub-' + k).classList.toggle('hidden', k !== sub);
+            ['cards', 'leaderboard', 'treasures', 'timeline'].forEach(k => {
+                const subEl = document.getElementById('growth-sub-' + k);
+                if (subEl) subEl.classList.toggle('hidden', k !== sub);
                 const btn = document.getElementById('gsub-' + k);
                 if (btn) {
                     btn.className = k === sub
@@ -2367,8 +2589,128 @@
             document.getElementById('display-habit-threshold').textContent = state.config.habitThreshold;
             updateHeaderUI();
             if (activeGrowthSubView === 'cards') renderGrowthCards();
+            else if (activeGrowthSubView === 'leaderboard') renderWeeklyLeaderboard();
             else if (activeGrowthSubView === 'treasures') renderAllTreasuresView();
             else if (activeGrowthSubView === 'timeline') renderGrowthTimeline();
+        }
+
+        function getCurrentWeekRange() {
+            const now = new Date();
+            const day = now.getDay(); // 0=週日, 1=週一...
+            const diffToMon = (day === 0 ? -6 : 1 - day);
+            const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+            const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+            const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            return { start: fmt(mon), end: fmt(sun) };
+        }
+
+        function computeWeeklyRankingData() {
+            const { start, end } = getCurrentWeekRange();
+            const excludeSalary = !!document.getElementById('lb-exclude-salary')?.checked;
+            const statsMap = new Map();
+            state.students.forEach(s => {
+                statsMap.set(String(s.num), { student: s, weeklyGain: 0, gainCount: 0 });
+            });
+
+            state.timeline.forEach(row => {
+                if (!row.date || row.date < start || row.date > end) return;
+                const delta = Number(row.delta) || 0;
+                if (delta <= 0) return;
+                if (excludeSalary && ((row.text || '').includes('週薪') || (row.text || '').includes('本週加分榜獎勵'))) return;
+                const entry = statsMap.get(String(row.studentNum));
+                if (entry) {
+                    entry.weeklyGain += delta;
+                    entry.gainCount += 1;
+                }
+            });
+
+            const list = Array.from(statsMap.values()).sort((a, b) => {
+                if (b.weeklyGain !== a.weeklyGain) return b.weeklyGain - a.weeklyGain;
+                if (b.gainCount !== a.gainCount) return b.gainCount - a.gainCount;
+                return (parseInt(a.student.num, 10) || 0) - (parseInt(b.student.num, 10) || 0);
+            });
+
+            let currentRank = 1;
+            list.forEach((item, idx) => {
+                if (idx > 0 && item.weeklyGain < list[idx - 1].weeklyGain) {
+                    currentRank = idx + 1;
+                }
+                item.rank = item.weeklyGain > 0 ? currentRank : '-';
+            });
+            return { start, end, list };
+        }
+
+        function renderWeeklyLeaderboard() {
+            const { start, end, list } = computeWeeklyRankingData();
+            const rangeBadge = document.getElementById('weekly-range-badge');
+            if (rangeBadge) rangeBadge.textContent = `統計區間：${start} ～ ${end}`;
+
+            const podiumGrid = document.getElementById('weekly-podium-grid');
+            const podiumConfigs = [
+                { rank: 1, medal: '🥇 第 1 名（本週加分王）', bg: 'bg-gradient-to-b from-amber-200 via-yellow-100 to-white', border: 'border-mario-gold' },
+                { rank: 2, medal: '🥈 第 2 名（表現優異）', bg: 'bg-gradient-to-b from-slate-200 via-slate-100 to-white', border: 'border-slate-400' },
+                { rank: 3, medal: '🥉 第 3 名（表現優異）', bg: 'bg-gradient-to-b from-orange-200 via-amber-50 to-white', border: 'border-amber-600' }
+            ];
+
+            podiumGrid.innerHTML = podiumConfigs.map(cfg => {
+                const winners = list.filter(x => x.rank === cfg.rank);
+                const namesHtml = winners.length > 0
+                    ? winners.map(w => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-mario-ink m-0.5">${getStudentFlower(w.student.num)} ${w.student.num}號 ${escapeHtml(w.student.name)}</span>`).join('')
+                    : '<span class="text-slate-400 text-xs">尚無本週加分紀錄</span>';
+                const pts = winners.length > 0 ? winners[0].weeklyGain : 0;
+                return `
+                    <div class="pixel-card p-4 text-center flex flex-col justify-between gap-2 ${cfg.bg}">
+                        <div class="font-pixel font-black text-sm text-mario-ink">${cfg.medal}</div>
+                        <div class="font-pixel font-black text-base text-mario-ink py-1">${namesHtml}</div>
+                        <div class="font-arcade text-base text-mario-red">+${pts} <span class="font-sans text-xs font-bold text-slate-600">點 / 本週</span></div>
+                    </div>
+                `;
+            }).join('');
+
+            const tbody = document.getElementById('weekly-leaderboard-tbody');
+            tbody.innerHTML = list.map(item => {
+                const s = item.student;
+                const rankBadge = item.rank === 1 ? '🥇 1' : (item.rank === 2 ? '🥈 2' : (item.rank === 3 ? '🥉 3' : item.rank));
+                return `
+                    <tr class="hover:bg-amber-50/60 ${item.rank <= 3 && item.weeklyGain > 0 ? 'bg-amber-50/40 font-bold' : ''}">
+                        <td class="p-2.5 text-center font-pixel font-black text-sm text-mario-ink">${rankBadge}</td>
+                        <td class="p-2.5 text-center font-black">${s.num}</td>
+                        <td class="p-2.5 font-bold text-mario-ink">${getStudentFlower(s.num)} ${escapeHtml(s.name)}</td>
+                        <td class="p-2.5 text-center text-slate-600">${item.gainCount} 次</td>
+                        <td class="p-2.5 text-right font-arcade text-xs ${item.weeklyGain > 0 ? 'text-mario-green' : 'text-slate-400'}">+${item.weeklyGain}</td>
+                        <td class="p-2.5 text-right font-arcade text-xs text-mario-ink">${s.points}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function rewardWeeklyTopPlayers() {
+            if (currentRole !== 'teacher') {
+                requirePinAuth(['teacher'], '教師驗證', '頒發本週前三名加點獎勵需驗證教師 PIN 碼。', rewardWeeklyTopPlayers);
+                return;
+            }
+            const { list } = computeWeeklyRankingData();
+            const topWinners = list.filter(x => x.rank === 1 || x.rank === 2 || x.rank === 3);
+            if (topWinners.length === 0) {
+                showToast('本週尚無任何學生有加分紀錄喔！', 'warn');
+                return;
+            }
+            const bonusMap = { 1: 5, 2: 3, 3: 2 };
+            openCustomConfirm(
+                '👑 頒發本週加分排行榜獎勵',
+                '確定要為本週加分排行榜前三名頒發榮耀加點嗎？（第1名 +5點、第2名 +3點、第3名 +2點，同分並列皆可獲得）',
+                () => {
+                    topWinners.forEach(w => {
+                        const bonus = bonusMap[w.rank] || 1;
+                        w.student.points += bonus;
+                        addTimeline(w.student.num, 'positive', `🏆 本週加分榜第 ${w.rank} 名榮耀獎勵`, bonus);
+                    });
+                    saveState();
+                    playSoundPositive(true);
+                    renderWeeklyLeaderboard();
+                    showToast(`🎉 已為本週前 3 名共 ${topWinners.length} 位同學頒發加點獎勵！`, 'success');
+                }
+            );
         }
 
         function renderGrowthCards() {
@@ -2534,6 +2876,7 @@
             s.points += pts;
             addTimeline(s.num, 'positive', finalLabel, pts);
             saveState();
+            playSoundPositive(useRich || pts >= 5);
             showToast(`${getStudentFlower(s.num)} ${s.name} 獲得「${finalLabel}」+${pts}點！`, 'success');
             openStudentGrowthModal(s.num, 'positive');
             renderGrowthCards();
@@ -2558,6 +2901,7 @@
             s.points -= pts;
             addTimeline(s.num, 'deduct', label, -pts);
             saveState();
+            playSoundSad();
             showToast(`${s.name}「${label}」-${pts}點`, 'warn');
             openStudentGrowthModal(s.num, 'deduct');
             renderGrowthCards();
@@ -2581,6 +2925,7 @@
             const detailText = `軌道${track}｜${label} (${s.tracks[track]}/${th})` + (incidentNote ? `【事發時間/說明：${incidentNote}】` : '') + ` (登記人:${who})`;
             addTimeline(s.num, 'habit', detailText, 0);
             saveState();
+            playSoundSad();
             renderGrowthCards();
 
             if (s.tracks[track] >= th) {
@@ -2943,6 +3288,8 @@
             const finalAngle = extraSpins + targetAngle;
             const startTime = performance.now();
             const duration = 3400;
+            const sliceStep = (Math.PI * 2) / Math.max(1, items.length);
+            let lastTickIndex = -1;
 
             function animate(now) {
                 const elapsed = now - startTime;
@@ -2950,6 +3297,13 @@
                 const eased = 1 - Math.pow(1 - t, 3);
                 wheelSession.currentAngle = finalAngle * eased;
                 drawWheel(wheelSession.currentAngle);
+
+                const currentTickIndex = Math.floor(wheelSession.currentAngle / sliceStep);
+                if (currentTickIndex !== lastTickIndex) {
+                    lastTickIndex = currentTickIndex;
+                    playWheelTick(t);
+                }
+
                 if (t < 1) {
                     requestAnimationFrame(animate);
                 } else {
@@ -2965,6 +3319,7 @@
                 state.treasures = state.treasures.filter(t => t.id !== wheelSession.lastTreasureId);
             }
 
+            playWheelResult(wheelSession.type === 'honor');
             const tId = 'tr_' + Date.now();
             wheelSession.lastTreasureId = tId;
             state.treasures.unshift({
@@ -3226,6 +3581,11 @@
             closeModal('batch-growth-modal');
             renderGrowthCards();
             const isWholeClass = selected.length === state.students.length;
+            if (activeBatchMode === 'positive') {
+                playSoundPositive(isWholeClass || selected.length >= 3);
+            } else {
+                playSoundSad();
+            }
             showToast(`已為${isWholeClass ? '全班' : ''} ${selected.length} 位同學完成「${label}」登記！` + (triggeredNames.length ? `（${triggeredNames.join('、')} 已達修煉門檻）` : ''), 'success');
         }
 
@@ -3368,6 +3728,14 @@
         }
 
         // ======================== TAB 3: CLEANING ========================
+        function calcCleaningAutoDeduct(row) {
+            const base = Number(row.baseSalary) || 0;
+            const days = Array.isArray(row.days) ? row.days : [false, false, false, false, false];
+            const uncheckedCount = days.filter(d => !d).length;
+            if (uncheckedCount <= 0) return 0;
+            return Math.round((base / 5) * uncheckedCount);
+        }
+
         function renderCleaningTables() {
             document.getElementById('cleaning-week-label').value = state.cleaning.weekLabel || '第1週';
             const outerCountEl = document.getElementById('outer-clean-count');
@@ -3387,7 +3755,8 @@
             }
             document.getElementById(tbodyId).innerHTML = rows.map((row, idx) => {
                 const s = findStudent(row.studentNum);
-                const finalPay = Math.max(0, (Number(row.baseSalary) || 0) - (Number(row.deduct) || 0));
+                const deductVal = Number(row.deduct) || 0;
+                const finalPay = Math.max(0, (Number(row.baseSalary) || 0) - deductVal);
                 if (isStudent) {
                     return `
                         <tr class="hover:bg-amber-50/50">
@@ -3402,7 +3771,7 @@
                                 <td class="p-2 text-center font-bold">${row.days[d] ? '✅' : '⬜'}</td>
                             `).join('')}
                             <td class="p-2 text-center font-bold">${row.baseSalary}</td>
-                            <td class="p-2 text-center font-bold text-mario-red">${row.deduct > 0 ? '-' + row.deduct : '0'}</td>
+                            <td class="p-2 text-center font-bold text-mario-red">${deductVal > 0 ? '-' + deductVal : '0'}</td>
                             <td class="p-2 font-arcade text-xs text-mario-green">${finalPay}</td>
                             <td class="p-2 text-slate-600">${escapeHtml(row.remark) || '-'}</td>
                             <td class="p-2 text-center text-slate-300">-</td>
@@ -3442,7 +3811,8 @@
                                 class="w-14 px-1 py-1 border border-slate-300 rounded text-center font-bold">
                         </td>
                         <td class="p-2">
-                            <input type="number" value="${row.deduct}" min="0" onchange="updateCleaningField('${zoneKey}', ${idx}, 'deduct', Number(this.value))"
+                            <input type="number" value="${deductVal}" min="0" onchange="updateCleaningField('${zoneKey}', ${idx}, 'deduct', Number(this.value))"
+                                title="未勾天數自動依 (全薪÷5)×未勾天數 計算，亦可手動調整"
                                 class="w-14 px-1 py-1 border border-rose-300 rounded text-center font-bold text-mario-red">
                         </td>
                         <td class="p-2 font-arcade text-xs text-mario-green">${finalPay}</td>
@@ -3472,6 +3842,9 @@
             const row = state.cleaning[zoneKey]?.[idx];
             if (!row) return;
             row[field] = typeof val === 'string' ? val.trim() : val;
+            if (field === 'baseSalary') {
+                row.deduct = calcCleaningAutoDeduct(row);
+            }
             saveState();
             renderCleaningTables();
         }
@@ -3480,7 +3853,9 @@
             const row = state.cleaning[zoneKey]?.[idx];
             if (!row) return;
             row.days[dayIdx] = checked;
+            row.deduct = calcCleaningAutoDeduct(row);
             saveState();
+            renderCleaningTables();
         }
 
         function onRowDragOver(e) {
@@ -3511,6 +3886,7 @@
             const [moved] = state.cleaning[zoneKey].splice(idx, 1);
             if (zoneKey !== targetZoneKey) {
                 moved.baseSalary = targetZoneKey === 'outer' ? 10 : (parseInt(document.getElementById('inner-default-salary')?.value, 10) || 5);
+                moved.deduct = calcCleaningAutoDeduct(moved);
             }
             state.cleaning[targetZoneKey].splice(targetIdx, 0, moved);
             saveState();
@@ -3520,26 +3896,42 @@
 
         function checkAllCleaningWeek() {
             ['outer', 'inner'].forEach(k => {
-                state.cleaning[k].forEach(r => { r.days = [true, true, true, true, true]; });
+                state.cleaning[k].forEach(r => {
+                    r.days = [true, true, true, true, true];
+                    r.deduct = 0;
+                });
             });
             saveState();
             renderCleaningTables();
-            showToast('已將本週內外掃週一至週五全數勾選完成！', 'success');
+            showToast('已將本週內外掃週一至週五全數勾選完成（全薪發放）！', 'success');
+        }
+
+        function checkZoneAllCleaning(zoneKey) {
+            state.cleaning[zoneKey].forEach(r => {
+                r.days = [true, true, true, true, true];
+                r.deduct = 0;
+            });
+            saveState();
+            renderCleaningTables();
+            showToast(`已將${zoneKey === 'outer' ? '外掃區' : '內掃區'}週一至週五全數勾選（扣薪歸零）！`, 'success');
         }
 
         function resetCleaningChecks(zoneKey) {
             state.cleaning[zoneKey].forEach(r => {
                 r.days = [false, false, false, false, false];
-                r.deduct = 0;
+                r.deduct = calcCleaningAutoDeduct(r);
             });
             saveState();
             renderCleaningTables();
-            showToast(`已清除${zoneKey === 'outer' ? '外掃區' : '內掃區'}勾選與扣薪`, 'info');
+            showToast(`已取消${zoneKey === 'outer' ? '外掃區' : '內掃區'}全部勾選並重算扣薪`, 'info');
         }
 
         function applyInnerDefaultSalary() {
             const val = Math.max(0, parseInt(document.getElementById('inner-default-salary').value, 10) || 0);
-            state.cleaning.inner.forEach(r => { r.baseSalary = val; });
+            state.cleaning.inner.forEach(r => {
+                r.baseSalary = val;
+                r.deduct = calcCleaningAutoDeduct(r);
+            });
             saveState();
             renderCleaningTables();
             showToast(`已將內掃區標準週薪統一設為 ${val} 點！`, 'success');
@@ -3608,14 +4000,14 @@
                 zone: isOuter ? '新外掃工作' : '新內掃工作',
                 note: isOuter ? '需要提早到校' : '',
                 studentNum: '',
-                days: [false, false, false, false, false],
+                days: [true, true, true, true, true],
                 baseSalary: isOuter ? 10 : (parseInt(document.getElementById('inner-default-salary')?.value, 10) || 5),
                 deduct: 0,
                 remark: ''
             });
             saveState();
             renderCleaningTables();
-            showToast(`已新增一筆${isOuter ? '外掃' : '內掃'}工作項目，可直接編輯名稱與座號！`, 'success');
+            showToast(`已新增一筆${isOuter ? '外掃' : '內掃'}工作項目，預設全勤全勾！`, 'success');
         }
 
         function deleteCleaningRow(zoneKey, idx) {
@@ -3938,6 +4330,8 @@
             s.points += delta;
             addTimeline(s.num, delta > 0 ? 'positive' : 'deduct', '總帳手動微調', delta);
             saveState();
+            if (delta > 0) playGainSound();
+            else playLossSound();
             renderBankView();
         }
 
