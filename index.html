@@ -201,7 +201,7 @@
                     <button onclick="switchTab('cleaning')" id="tab-cleaning" title="內外掃區打掃檢核與週薪發放" class="tab-btn font-pixel flex items-center gap-1 px-2.5 py-1.5 rounded font-bold text-xs whitespace-nowrap transition-all text-slate-700 hover:bg-amber-100 border-2 border-transparent">
                         <i class="fa-solid fa-broom text-sky-600"></i> 掃區
                     </button>
-                    <button onclick="switchTab('officers')" id="tab-officers" title="班級幹部調整與週薪發放" class="tab-btn font-pixel flex items-center gap-1 px-2.5 py-1.5 rounded font-bold text-xs whitespace-nowrap transition-all text-slate-700 hover:bg-amber-100 border-2 border-transparent">
+                    <button onclick="switchTab('officers')" id="tab-officers" title="班級幹部新增、刪除、調整與週薪發放" class="tab-btn font-pixel flex items-center gap-1 px-2.5 py-1.5 rounded font-bold text-xs whitespace-nowrap transition-all text-slate-700 hover:bg-amber-100 border-2 border-transparent">
                         <i class="fa-solid fa-id-badge text-indigo-600"></i> 幹部
                     </button>
                     <button onclick="switchTab('bank')" id="tab-bank" title="全班金幣總帳與快速匯入點數" class="tab-btn font-pixel flex items-center gap-1 px-2.5 py-1.5 rounded font-bold text-xs whitespace-nowrap transition-all text-slate-700 hover:bg-amber-100 border-2 border-transparent">
@@ -237,6 +237,8 @@
     <!-- Main Content -->
     <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
         <!-- ========================================================= -->
+        <!-- TAB 0: 晨光上學打卡 (MORNING CHECK-IN)                    -->
+        <!-- ========================================================= -->
         <section id="view-checkin" class="view-section space-y-5">
             <div class="pixel-card p-4 sm:p-5 bg-gradient-to-r from-[#FFFBEB] via-white to-[#EFF6FF] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="flex items-start sm:items-center gap-4">
@@ -271,25 +273,25 @@
                 </div>
             </div>
 
-        <!-- Stats Bar -->
-        <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFFBEB]">
-            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-                <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border-2 border-mario-ink">⭐ 準時：<span id="stat-checkin-ontime">0</span></span>
-                <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 border-2 border-mario-ink">⏰ 遲到：<span id="stat-checkin-late">0</span></span>
-                <span class="px-2.5 py-1 rounded bg-sky-100 text-sky-900 border-2 border-mario-ink">📝 請假：<span id="stat-checkin-leave">0</span></span>
-                <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 border-2 border-mario-ink">❓ 未到：<span id="stat-checkin-absent">0</span></span>
+            <!-- Stats Bar -->
+            <div class="pixel-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFFBEB]">
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                    <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border-2 border-mario-ink">⭐ 準時：<span id="stat-checkin-ontime">0</span></span>
+                    <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 border-2 border-mario-ink">⏰ 遲到：<span id="stat-checkin-late">0</span></span>
+                    <span class="px-2.5 py-1 rounded bg-sky-100 text-sky-900 border-2 border-mario-ink">📝 請假：<span id="stat-checkin-leave">0</span></span>
+                    <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 border-2 border-mario-ink">❓ 未到：<span id="stat-checkin-absent">0</span></span>
+                </div>
+                <div id="checkin-admin-actions" class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportCheckinCSV()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
+                        <i class="fa-solid fa-file-excel mr-1"></i> 匯出打卡 Excel (CSV)
+                    </button>
+                    <button onclick="resetTodayCheckins()" class="px-3 py-1.5 rounded bg-white text-mario-red hover:bg-rose-50 border-2 border-mario-ink font-bold text-xs transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> 重置今日打卡
+                    </button>
+                </div>
             </div>
-            <div id="checkin-admin-actions" class="flex flex-wrap items-center gap-2">
-                <button onclick="exportCheckinCSV()" class="pixel-btn px-3 py-1.5 bg-mario-greenLight text-white hover:brightness-105 font-pixel font-bold text-xs">
-                    <i class="fa-solid fa-file-excel mr-1"></i> 匯出打卡 Excel (CSV)
-                </button>
-                <button onclick="resetTodayCheckins()" class="px-3 py-1.5 rounded bg-white text-mario-red hover:bg-rose-50 border-2 border-mario-ink font-bold text-xs transition">
-                    <i class="fa-solid fa-rotate-left mr-1"></i> 重置今日打卡
-                </button>
-            </div>
-        </div>
 
-        <!-- Check-in Grid -->
+            <!-- Check-in Grid -->
             <div id="checkin-students-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3"></div>
         </section>
 
@@ -422,7 +424,7 @@
             <div class="pixel-card p-4 bg-[#FFFBEB] flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🎖️ 班級幹部職務與週薪發放（目前共 <span id="officers-count">28</span> 項）</h2>
-                    <p class="text-xs font-bold text-slate-600">支援直接修改職稱與任務說明、新增/刪除幹部職務，或一鍵匯入完整幹部名單與座號。</p>
+                    <p class="text-xs font-bold text-slate-600">支援直接修改職稱、任務說明、座號與週薪，可隨時新增或刪除幹部職務，或一鍵匯入完整幹部名單。</p>
                 </div>
                 <div id="officers-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <button onclick="addOfficerRow()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">+ 新增幹部職務</button>
@@ -443,7 +445,7 @@
                             <th class="p-2 w-28 text-center">扣薪調整</th>
                             <th class="p-2 w-14 text-center">實領</th>
                             <th class="p-2 w-32">備註</th>
-                            <th class="p-2 w-14 text-center">操作</th>
+                            <th class="p-2 w-24 text-center">排序 / 刪除</th>
                         </tr>
                     </thead>
                     <tbody id="officers-tbody" class="divide-y divide-slate-200"></tbody>
@@ -648,9 +650,9 @@
 
                     <!-- 匯入／匯出完整班級紀錄 -->
                     <div class="pt-3 border-t border-slate-200 space-y-2">
-                        <h4 class="text-sm font-black text-slate-900">2. 班級完整紀錄匯出與還原（突破協作平台重置限制）</h4>
+                        <h4 class="text-sm font-black text-slate-900">2. 班級完整紀錄匯出與還原（永久保存與換機備份）</h4>
                         <p class="text-[11px] text-slate-500">
-                            💡 <b>Google 協作平台「內嵌程式碼」重整會清空瀏覽器記憶體：</b>建議匯入名單後點擊下方<b>「📦 匯出含最新資料的專屬網頁 (.html)」</b>，將下載的檔案內容貼回協作平台，即可永久鎖定班級名單與設定！
+                            💡 使用 <b>GitHub Pages 專屬網址</b> 時，所有變更會自動永久保存於瀏覽器；每週亦可下載 JSON 備份檔保存，或匯出含最新名單的專屬網頁。
                         </p>
                         <div class="flex flex-wrap items-center gap-2 pt-1">
                             <button onclick="exportBundledHTML()" class="px-3.5 py-2 bg-emerald-700 text-white hover:bg-emerald-600 rounded text-xs font-bold transition shadow-xs">
@@ -671,7 +673,7 @@
                             </button>
                         </div>
                         <div id="storage-status-banner" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1.5">
-                            💾 若嵌於 Google 協作平台，請使用「匯出含最新資料的專屬網頁 (.html)」貼回協作平台以永久保存名單
+                            💾 資料已自動啟用多重永久記憶（重整或下次開啟皆會完整保留）
                         </div>
                     </div>
                 </div>
@@ -913,9 +915,27 @@
                 <!-- Habit Reminder Panel -->
                 <div id="sgm-panel-habit" class="hidden space-y-3">
                     <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 A｜上學遲到<div id="sgm-track-A" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 B｜上課鐘遲到<div id="sgm-track-B" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
-                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink">軌道 C｜一般習慣<div id="sgm-track-C" class="font-arcade text-sm text-mario-red mt-1">0/3</div></div>
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink flex flex-col items-center justify-between">
+                            <span>軌道 A｜上學遲到</span>
+                            <div id="sgm-track-A" class="font-arcade text-sm text-mario-red mt-1">0/3</div>
+                            <button onclick="cancelStudentHabitTrack('A')" id="btn-cancel-track-A" class="mt-1.5 px-2 py-0.5 rounded bg-white border border-mario-ink text-[10px] font-bold text-slate-700 hover:bg-rose-100 hover:text-mario-red transition">
+                                🔐 取消 -1
+                            </button>
+                        </div>
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink flex flex-col items-center justify-between">
+                            <span>軌道 B｜上課鐘遲到</span>
+                            <div id="sgm-track-B" class="font-arcade text-sm text-mario-red mt-1">0/3</div>
+                            <button onclick="cancelStudentHabitTrack('B')" id="btn-cancel-track-B" class="mt-1.5 px-2 py-0.5 rounded bg-white border border-mario-ink text-[10px] font-bold text-slate-700 hover:bg-rose-100 hover:text-mario-red transition">
+                                🔐 取消 -1
+                            </button>
+                        </div>
+                        <div class="p-2 rounded bg-orange-50 border-2 border-mario-ink flex flex-col items-center justify-between">
+                            <span>軌道 C｜一般習慣</span>
+                            <div id="sgm-track-C" class="font-arcade text-sm text-mario-red mt-1">0/3</div>
+                            <button onclick="cancelStudentHabitTrack('C')" id="btn-cancel-track-C" class="mt-1.5 px-2 py-0.5 rounded bg-white border border-mario-ink text-[10px] font-bold text-slate-700 hover:bg-rose-100 hover:text-mario-red transition">
+                                🔐 取消 -1
+                            </button>
+                        </div>
                     </div>
                     <div>
                         <input type="text" id="sgm-habit-incident-note" placeholder="選填：補充事發時間或具體狀況說明..." class="w-full px-2.5 py-1.5 border-2 border-mario-ink rounded text-xs font-bold bg-amber-50/40">
@@ -1476,7 +1496,7 @@
             const def = createDefaultState();
             let parsed = null;
 
-            // 引擎 0：讀取內嵌在 HTML 檔案中的永久打包資料（解決 Google 協作平台沙盒重整重置問題）
+            // 引擎 0：讀取內嵌在 HTML 檔案中的永久打包資料
             if (window.__EMBEDDED_CLASS_STATE__ && Array.isArray(window.__EMBEDDED_CLASS_STATE__.students)) {
                 parsed = window.__EMBEDDED_CLASS_STATE__;
             }
@@ -1510,7 +1530,7 @@
                 } catch (e) {}
             }
 
-            // 引擎 4：讀取 IndexedDB 備援（异步檢查，若前三者皆空且 IndexedDB 有較新資料則自動恢復並重繪）
+            // 引擎 4：讀取 IndexedDB 備援
             if (!parsed) {
                 restoreFromIndexedDB();
             }
@@ -1528,7 +1548,6 @@
                         }
                     }
                 };
-                // 順便回寫至所有儲存引擎
                 try {
                     const str = JSON.stringify(state);
                     localStorage.setItem(STORAGE_KEY, str);
@@ -1620,7 +1639,7 @@
                 winOk = window.name.startsWith(STORAGE_KEY + '::');
             } catch (e) {}
 
-            // 引擎 C：寫入網址 URL Hash（即使 Google 協作平台重建沙盒 iframe，重整也能從網址自動還原！）
+            // 引擎 C：寫入網址 URL Hash
             try {
                 const encoded = btoa(unescape(encodeURIComponent(serialized)));
                 if (encoded.length < 32000) {
@@ -1634,7 +1653,7 @@
 
             const banner = document.getElementById('storage-status-banner');
             if ((localOk || winOk || hashOk) && banner) {
-                banner.textContent = `✅ 資料已四重寫入防重置記憶（最後儲存：${state.lastSavedAt}｜重整頁面不會重置）`;
+                banner.textContent = `✅ 資料已自動永久儲存於本機（最後儲存：${state.lastSavedAt}｜重整或下次開啟皆會完整保留）`;
                 banner.className = 'text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1.5';
             } else if (banner) {
                 banner.textContent = '⚠️ 瀏覽器儲存受限，離開前請務必點擊「下載備份檔 (JSON)」';
@@ -1732,7 +1751,6 @@
             document.getElementById('teacher-name-badge').textContent = `👩‍🏫 ${state.config.teacherName}`;
             document.getElementById('print-class-name').textContent = state.config.className;
 
-            // 隱藏小朋友預覽模式不需要的管理與匯出按鈕
             const toggleHide = (id, hide) => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', hide);
@@ -1776,7 +1794,6 @@
                 ? 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-mario-red text-white border-2 border-mario-ink shadow-[2px_2px_0_#1E293B]'
                 : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-sky-100 text-mario-ink border-2 border-mario-ink hover:bg-sky-200';
 
-            // 待完成修煉徽章
             const pendingStudents = new Set(state.treasures.filter(t => t.kind === 'habit' && t.status === 'active').map(t => t.studentNum));
             const badge = document.getElementById('pending-cultivation-badge');
             const pill = document.getElementById('pending-tasks-summary-pill');
@@ -1828,7 +1845,6 @@
                     ? 'p-2.5 rounded border-2 border-mario-ink bg-mario-gold text-mario-ink text-center font-black shadow-[2px_2px_0_#1E293B]'
                     : 'p-2.5 rounded border-2 border-mario-ink bg-white text-slate-600 text-center';
             });
-            // 小朋友預覽模式同樣需要密碼驗證
             document.getElementById('role-pin-wrap').classList.remove('hidden');
         }
 
@@ -2120,7 +2136,6 @@
                     absent++;
                 }
 
-                // 未打卡或請假/未到時顯示「小花苞 🌱」，打卡後才綻放成該生專屬小花朵或植物！
                 const isBloomed = (status === 'ontime' || status === 'late');
                 const plantIcon = isBloomed ? getStudentFlower(s.num) : '🌱';
 
@@ -2130,6 +2145,11 @@
                         <button onclick="setStudentCheckinStatus('${s.num}', 'leave')" class="py-0.5 rounded border border-mario-ink ${status==='leave' ? 'bg-sky-400 text-white' : 'bg-white hover:bg-sky-50'}">請假</button>
                         <button onclick="setStudentCheckinStatus('${s.num}', 'absent')" class="py-0.5 rounded border border-mario-ink ${status==='absent' ? 'bg-rose-400 text-white' : 'bg-white hover:bg-rose-50'}">未到</button>
                     </div>
+                    ${status === 'late' ? `
+                        <button onclick="event.stopPropagation(); cancelWrongCheckinLate('${s.num}')" class="mt-1 w-full py-0.5 rounded bg-white border border-mario-red text-[10px] font-black text-mario-red hover:bg-rose-50">
+                            🔐 輸入老師密碼取消遲到
+                        </button>
+                    ` : ''}
                 ` : '';
 
                 return `
@@ -2155,6 +2175,15 @@
             if (currentRole === 'student') return;
             const s = findStudent(num);
             if (!s) return;
+            const prevRec = state.checkins.records[num];
+            const prevStatus = prevRec ? (prevRec.status || (prevRec.onTime ? 'ontime' : 'late')) : 'absent';
+
+            // 若原本已經是「遲到」，要改成其他狀態（例如未到或請假）須輸入老師密碼驗證
+            if (prevStatus === 'late' && status !== 'late') {
+                cancelWrongCheckinLate(num, status);
+                return;
+            }
+
             const nowTime = getNowTimeStr();
             const who = currentRole === 'teacher' ? '老師' : '小老師';
             if (status === 'absent') {
@@ -2175,6 +2204,34 @@
             renderCheckinView();
         }
 
+        function cancelWrongCheckinLate(num, targetStatus = 'ontime') {
+            const s = findStudent(num);
+            if (!s) return;
+            requirePinAuth(
+                ['teacher'],
+                '教師密碼驗證：取消遲到紀錄',
+                `確定要取消「${s.num}號 ${s.name}」的今日遲到紀錄並改回「${targetStatus === 'ontime' ? '準時到校' : (targetStatus === 'leave' ? '請假' : '未到校')}」嗎？請輸入老師密碼確認。`,
+                () => {
+                    const nowTime = getNowTimeStr();
+                    if (targetStatus === 'absent') {
+                        delete state.checkins.records[num];
+                    } else {
+                        const labelMap = { ontime: '準時到校', leave: '請假' };
+                        state.checkins.records[num] = {
+                            status: targetStatus,
+                            time: nowTime,
+                            onTime: targetStatus === 'ontime',
+                            recordedBy: '老師修正'
+                        };
+                        addTimeline(num, 'checkin', `老師輸入密碼取消誤按遲到，改為${labelMap[targetStatus]} (${nowTime})`, 0);
+                    }
+                    saveState();
+                    renderCheckinView();
+                    showToast(`✅ 已驗證老師密碼，成功取消 ${s.num}號 ${s.name} 的誤按遲到！`, 'success');
+                }
+            );
+        }
+
         function toggleStudentCheckin(num) {
             const s = findStudent(num);
             if (!s) return;
@@ -2184,6 +2241,10 @@
             if (currentStatus !== 'absent') {
                 if (currentRole === 'student') {
                     showToast(`${s.name} 今日已打卡綻放囉（${rec.time}）！`, 'info');
+                    return;
+                }
+                if (currentStatus === 'late') {
+                    cancelWrongCheckinLate(num, 'absent');
                     return;
                 }
                 delete state.checkins.records[num];
@@ -2364,12 +2425,10 @@
             document.getElementById('sgm-honor-req').textContent = state.config.honorThreshold;
             document.getElementById('sgm-rich-mult-text').textContent = state.config.richMultiplier;
 
-            // 檢查是否有「一夜暴富卡」
             const hasRichCard = state.treasures.some(t => t.studentNum === s.num && t.status === 'active' && t.name.includes('一夜暴富'));
             document.getElementById('sgm-rich-badge').classList.toggle('hidden', !hasRichCard);
             document.getElementById('sgm-apply-rich').checked = hasRichCard;
 
-            // 渲染加分按鈕
             document.getElementById('sgm-positive-buttons').innerHTML = state.presets.positive.map(p => `
                 <button onclick="applyStudentPositive('${s.num}', '${escapeAttr(p.label)}', ${p.points})" class="pixel-btn p-2 bg-emerald-50 hover:bg-emerald-100 text-left">
                     <div class="font-bold text-xs text-mario-ink">${escapeHtml(p.label)}</div>
@@ -2377,7 +2436,6 @@
                 </button>
             `).join('');
 
-            // 渲染扣點按鈕
             document.getElementById('sgm-deduct-buttons').innerHTML = state.presets.deduct.map(d => `
                 <button onclick="applyStudentDeduction('${s.num}', '${escapeAttr(d.label)}', ${d.points})" class="pixel-btn p-2 bg-amber-50 hover:bg-amber-100 text-left">
                     <div class="font-bold text-xs text-mario-ink">${escapeHtml(d.label)}</div>
@@ -2385,11 +2443,14 @@
                 </button>
             `).join('');
 
-            // 渲染習慣提醒
             const hTh = state.config.habitThreshold;
             document.getElementById('sgm-track-A').textContent = `${s.tracks.A}/${hTh}`;
             document.getElementById('sgm-track-B').textContent = `${s.tracks.B}/${hTh}`;
             document.getElementById('sgm-track-C').textContent = `${s.tracks.C}/${hTh}`;
+            ['A', 'B', 'C'].forEach(tr => {
+                const btn = document.getElementById('btn-cancel-track-' + tr);
+                if (btn) btn.classList.toggle('hidden', (s.tracks[tr] || 0) <= 0);
+            });
             const noteEl = document.getElementById('sgm-habit-incident-note');
             if (noteEl) noteEl.value = '';
             document.getElementById('sgm-habit-buttons').innerHTML = state.presets.habit.map(h => `
@@ -2399,10 +2460,8 @@
                 </button>
             `).join('');
 
-            // 渲染個人能量寶箱
             renderStudentTreasureList(s.num);
 
-            // 小朋友預覽模式隱藏登記分頁與轉盤啟動鈕，僅查看寶箱
             const isStudent = currentRole === 'student';
             document.getElementById('sgm-subtabs-bar').classList.toggle('hidden', isStudent);
             document.getElementById('sgm-honor-wheel-bar').classList.toggle('hidden', isStudent);
@@ -2426,7 +2485,6 @@
                 showToast('目前為「小朋友預覽模式」，僅供查看無法登記喔！', 'warn');
                 return false;
             }
-            // Helper
             if (action === 'positive' && !state.config.helperPermissions.positive) {
                 showToast('老師尚未授權小老師執行「亮點加分」', 'warn');
                 return false;
@@ -2454,7 +2512,6 @@
                 const mult = parseInt(state.config.richMultiplier, 10) || 5;
                 pts = pts * mult;
                 finalLabel += ` (一夜暴富卡×${mult})`;
-                // 若寶箱有未使用的一夜暴富卡，自動核銷一張
                 const richCard = state.treasures.find(t => t.studentNum === s.num && t.status === 'active' && t.name.includes('一夜暴富'));
                 if (richCard) {
                     richCard.status = 'redeemed';
@@ -2526,6 +2583,34 @@
                 showToast(`已登記 ${s.name}「${label}」(${s.tracks[track]}/${th})`, 'info');
                 openStudentGrowthModal(s.num, 'habit');
             }
+        }
+
+        function cancelStudentHabitTrack(track) {
+            const s = findStudent(activeModalStudentNum);
+            if (!s) return;
+            if ((s.tracks[track] || 0) <= 0) {
+                showToast('目前此軌道次數已經是 0 次囉！', 'info');
+                return;
+            }
+            const trackNames = {
+                A: '軌道 A｜上學遲到',
+                B: '軌道 B｜上課鐘遲到',
+                C: '軌道 C｜一般習慣'
+            };
+            requirePinAuth(
+                ['teacher'],
+                '教師密碼驗證：取消誤按習慣/遲到次數',
+                `確定要將「${s.num}號 ${s.name}」的【${trackNames[track]}】次數減 1 次（從 ${s.tracks[track]} 次改為 ${s.tracks[track] - 1} 次）嗎？請輸入老師密碼執行。`,
+                () => {
+                    s.tracks[track] = Math.max(0, (s.tracks[track] || 0) - 1);
+                    const th = state.config.habitThreshold;
+                    addTimeline(s.num, 'habit', `🔐 老師輸入密碼取消誤按「${trackNames[track]}」-1次 (目前 ${s.tracks[track]}/${th})`, 0);
+                    saveState();
+                    renderGrowthCards();
+                    openStudentGrowthModal(s.num, 'habit');
+                    showToast(`✅ 已驗證老師密碼，取消 ${s.name} 的「${trackNames[track]}」1 次！`, 'success');
+                }
+            );
         }
 
         function renderStudentTreasureList(num) {
@@ -2780,7 +2865,6 @@
                 ctx.strokeStyle = '#1E293B';
                 ctx.stroke();
 
-                // Label
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(startAngle + sliceAngle / 2);
@@ -2794,7 +2878,6 @@
                 startAngle += sliceAngle;
             });
 
-            // Center cap
             ctx.beginPath();
             ctx.arc(cx, cy, 22, 0, Math.PI * 2);
             ctx.fillStyle = '#FFFBEB';
@@ -2825,7 +2908,6 @@
             const items = state.wheels[wheelSession.type];
             if (!s || !items.length) return;
 
-            // 首次轉動扣除點數或歸零軌道
             if (!isRespin) {
                 if (wheelSession.type === 'honor') {
                     if (s.points < state.config.honorThreshold) {
@@ -2867,7 +2949,6 @@
         }
 
         function finishWheelSpin(s, item, isRespin) {
-            // 若為重抽，移除上一筆剛抽到的寶箱紀錄
             if (isRespin && wheelSession.lastTreasureId) {
                 state.treasures = state.treasures.filter(t => t.id !== wheelSession.lastTreasureId);
             }
@@ -2892,7 +2973,6 @@
             document.getElementById('wheel-result-box').classList.remove('hidden');
             document.getElementById('btn-spin-wheel').classList.add('hidden');
 
-            // 檢查是否有「幸運女神卡」可重抽
             const hasLucky = state.treasures.some(t => t.studentNum === s.num && t.status === 'active' && t.id !== tId && t.name.includes('幸運女神'));
             if (hasLucky) {
                 document.getElementById('btn-respin-wheel').classList.remove('hidden');
@@ -3494,13 +3574,27 @@
                                 class="w-full px-2 py-1 border border-slate-200 rounded text-xs">
                         </td>
                         <td class="p-2 text-center">
-                            <button onclick="deleteOfficerRow(${idx})" title="刪除此幹部職務" class="px-2 py-1 rounded bg-rose-50 text-mario-red hover:bg-rose-100 font-bold text-xs">
-                                刪除
-                            </button>
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="moveOfficerRow(${idx}, -1)" title="上移" class="px-1.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs">↑</button>
+                                <button onclick="moveOfficerRow(${idx}, 1)" title="下移" class="px-1.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs">↓</button>
+                                <button onclick="deleteOfficerRow(${idx})" title="刪除此幹部職務" class="px-2 py-1 rounded bg-rose-50 text-mario-red hover:bg-rose-100 font-bold text-xs">
+                                    刪除
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function moveOfficerRow(idx, dir) {
+            const targetIdx = idx + dir;
+            if (targetIdx < 0 || targetIdx >= state.officers.length) return;
+            const tmp = state.officers[idx];
+            state.officers[idx] = state.officers[targetIdx];
+            state.officers[targetIdx] = tmp;
+            saveState();
+            renderOfficersTable();
         }
 
         function addOfficerRow() {
@@ -3516,7 +3610,7 @@
             });
             saveState();
             renderOfficersTable();
-            showToast('已新增一筆幹部職務，可直接修改名稱與任務說明！', 'success');
+            showToast('已新增一筆幹部職務，可直接修改名稱、座號與任務說明！', 'success');
         }
 
         function deleteOfficerRow(idx) {
@@ -3597,7 +3691,6 @@
                 return;
             }
 
-            // 完整覆蓋匯入幹部表（支援 Excel Tab 分隔或空白/逗號分隔：職稱 週薪 任務說明 [座號]）
             const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             const newOfficers = [];
             lines.forEach((line, idx) => {
@@ -3919,7 +4012,6 @@
         function exportBundledHTML() {
             try {
                 const cloneDoc = document.documentElement.cloneNode(true);
-                // 移除所有動態生成的 toast 或已注入的舊資料腳本
                 const oldEmbed = cloneDoc.querySelector('#embedded-state-script');
                 if (oldEmbed) oldEmbed.remove();
                 const toastBox = cloneDoc.querySelector('#toast-container');
@@ -3927,7 +4019,6 @@
 
                 const embedScript = document.createElement('script');
                 embedScript.id = 'embedded-state-script';
-                // 使用動態 RegExp 避免 HTML 解析器誤將正則內的結束標籤當成外層 script 結尾
                 const closeScriptRe = new RegExp('</' + 'script>', 'gi');
                 const safeJson = JSON.stringify(state).replace(closeScriptRe, '<' + '/script>');
                 embedScript.textContent = `window.__EMBEDDED_CLASS_STATE__ = ${safeJson};`;
@@ -3943,7 +4034,7 @@
                 a.download = `${state.config.className}_專屬永久版_${getTodayStr()}.html`;
                 a.click();
                 URL.revokeObjectURL(url);
-                showToast('📦 已匯出含最新名單與資料的專屬網頁 (.html)！貼回協作平台即可永久保存！', 'success');
+                showToast('📦 已匯出含最新名單與資料的專屬網頁 (.html)！', 'success');
             } catch (e) {
                 showToast('匯出專屬網頁失敗：' + e.message, 'error');
             }
