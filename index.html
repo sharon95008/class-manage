@@ -217,9 +217,6 @@
                     <button onclick="openRoleSwitchModal()" id="role-badge-desktop" title="點擊切換老師／小老師／小朋友預覽模式或修改密碼" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-mario-greenLight text-white border-2 border-mario-ink shadow-[2px_2px_0_#1E293B] hover:brightness-105 transition">
                         <i class="fa-solid fa-user-shield"></i> <span class="hidden sm:inline">老師模式</span>
                     </button>
-                    <button onclick="toggleSoundEffects()" id="btn-sound-toggle" title="開啟或靜音加扣分音效" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition">
-                        <i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>
-                    </button>
                     <button onclick="togglePublicProjection()" id="btn-public-mode" title="切換教室大螢幕公開投影模式（隱藏習慣提醒與修煉任務）" class="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-sky-100 text-mario-ink border-2 border-mario-ink hover:bg-sky-200 transition">
                         <i class="fa-solid fa-tv"></i> <span class="hidden xl:inline">投影：關</span>
                     </button>
@@ -351,11 +348,28 @@
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🧹 內外掃區打掃檢核與週薪發放</h2>
                     <p class="text-xs font-bold text-slate-600">外掃區需提早到校（週薪10點）；未達標可於扣薪欄個別扣除，一鍵發薪直接入帳總帳。</p>
                 </div>
-                <div id="cleaning-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <input type="text" id="cleaning-week-label" value="第1週" onchange="state.cleaning.weekLabel=this.value; saveState();" class="w-24 px-2.5 py-1.5 rounded border-2 border-mario-ink bg-white text-center font-black">
-                    <button onclick="openBatchCleaningModal()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">📋 批次分配掃區</button>
-                    <button onclick="checkAllCleaningWeek()" class="pixel-btn px-3 py-1.5 bg-emerald-100 text-emerald-900 font-pixel">✅ 本週全勤全勾</button>
-                    <button onclick="payAllCleaningSalary()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-black">🪙 一鍵發放掃地週薪</button>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                    <div class="relative group inline-block">
+                        <button type="button" class="pixel-btn px-3 py-1.5 bg-blue-600 text-white font-pixel hover:brightness-105 flex items-center gap-1">
+                            📥 匯出 <i class="fa-solid fa-caret-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-1 z-30 min-w-[165px]">
+                            <div class="bg-white border-2 border-mario-ink rounded shadow-[3px_3px_0_#1E293B] overflow-hidden">
+                                <button type="button" onclick="exportCleaningWord()" class="w-full text-left px-3 py-2 text-xs font-bold text-mario-ink hover:bg-amber-100 border-b border-slate-200 flex items-center gap-1.5">
+                                    📄 匯出 Word (.doc)
+                                </button>
+                                <button type="button" onclick="printBeautifulCleaning()" class="w-full text-left px-3 py-2 text-xs font-bold text-mario-ink hover:bg-amber-100 flex items-center gap-1.5">
+                                    🖨️ 列印 / 存 PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="cleaning-admin-controls" class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="cleaning-week-label" value="第1週" onchange="state.cleaning.weekLabel=this.value; saveState();" class="w-24 px-2.5 py-1.5 rounded border-2 border-mario-ink bg-white text-center font-black">
+                        <button onclick="openBatchCleaningModal()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">📋 批次分配掃區</button>
+                        <button onclick="checkAllCleaningWeek()" class="pixel-btn px-3 py-1.5 bg-emerald-100 text-emerald-900 font-pixel">✅ 本週全勤全勾</button>
+                        <button onclick="payAllCleaningSalary()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-black">🪙 一鍵發放掃地週薪</button>
+                    </span>
                 </div>
             </div>
 
@@ -442,10 +456,27 @@
                     <h2 class="font-pixel text-lg font-black text-mario-ink">🎖️ 班級幹部職務與週薪發放（目前共 <span id="officers-count">28</span> 項）</h2>
                     <p class="text-xs font-bold text-slate-600">支援按住左側「⠿」上下拖曳排序、直接修改職稱與任務說明、新增或刪除幹部職務，或一鍵匯入完整幹部名單。</p>
                 </div>
-                <div id="officers-admin-controls" class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <button onclick="addOfficerRow()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">+ 新增幹部職務</button>
-                    <button onclick="openBatchOfficersModal()" class="pixel-btn px-3 py-1.5 bg-amber-200 text-mario-ink font-pixel">📥 一鍵匯入幹部名單</button>
-                    <button onclick="payAllOfficersSalary()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-black">🪙 一鍵發放幹部週薪</button>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                    <div class="relative group inline-block">
+                        <button type="button" class="pixel-btn px-3 py-1.5 bg-blue-600 text-white font-pixel hover:brightness-105 flex items-center gap-1">
+                            📥 匯出 <i class="fa-solid fa-caret-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-1 z-30 min-w-[165px]">
+                            <div class="bg-white border-2 border-mario-ink rounded shadow-[3px_3px_0_#1E293B] overflow-hidden">
+                                <button type="button" onclick="exportOfficersWord()" class="w-full text-left px-3 py-2 text-xs font-bold text-mario-ink hover:bg-amber-100 border-b border-slate-200 flex items-center gap-1.5">
+                                    📄 匯出 Word (.doc)
+                                </button>
+                                <button type="button" onclick="printBeautifulOfficers()" class="w-full text-left px-3 py-2 text-xs font-bold text-mario-ink hover:bg-amber-100 flex items-center gap-1.5">
+                                    🖨️ 列印 / 存 PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="officers-admin-controls" class="flex flex-wrap items-center gap-2">
+                        <button onclick="addOfficerRow()" class="pixel-btn px-3 py-1.5 bg-sky-200 text-mario-ink font-pixel">+ 新增幹部職務</button>
+                        <button onclick="openBatchOfficersModal()" class="pixel-btn px-3 py-1.5 bg-amber-200 text-mario-ink font-pixel">📥 一鍵匯入幹部名單</button>
+                        <button onclick="payAllOfficersSalary()" class="pixel-btn px-4 py-1.5 bg-mario-greenLight text-white font-pixel font-black">🪙 一鍵發放幹部週薪</button>
+                    </span>
                 </div>
             </div>
 
@@ -1575,12 +1606,10 @@
             if (!ctx) return;
             const now = ctx.currentTime;
             if (isBig) {
-                // 全班加點 / 發薪：歡樂三音上揚
                 playTone(ctx, 659.25, now, 0.09, 'square', 0.11);          // E5
                 playTone(ctx, 880.00, now + 0.08, 0.09, 'square', 0.11);   // A5
                 playTone(ctx, 1318.51, now + 0.16, 0.28, 'square', 0.13);  // E6
             } else {
-                // 單人加分 / 打卡：經典金幣上揚音效
                 playTone(ctx, 987.77, now, 0.08, 'square', 0.11);          // B5
                 playTone(ctx, 1318.51, now + 0.075, 0.26, 'square', 0.12); // E6
             }
@@ -1596,12 +1625,11 @@
             playTone(ctx, 261.63, now + 0.32, 0.34, 'sawtooth', 0.11, 146.83); // C4 滑落低音
         }
 
-        // 3. 轉盤旋轉刺激滴答音效（每次指針越過扇形邊界觸發）
+        // 3. 轉盤旋轉刺激滴答音效
         function playWheelTick(progressRatio = 0.5) {
             const ctx = getAudioContext();
             if (!ctx) return;
             const now = ctx.currentTime;
-            // 越接近停止，音調越緊張清晰
             const pitch = 520 + progressRatio * 340;
             playTone(ctx, pitch, now, 0.035, 'square', 0.09, pitch * 0.75);
         }
@@ -1612,13 +1640,11 @@
             if (!ctx) return;
             const now = ctx.currentTime;
             if (isHonor) {
-                // 榮耀驚喜轉盤：勝利上揚號角
                 const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
                 const times = [0, 0.09, 0.18, 0.28, 0.44, 0.54];
                 const durs  = [0.08, 0.08, 0.09, 0.14, 0.09, 0.35];
                 notes.forEach((f, i) => playTone(ctx, f, now + times[i], durs[i], 'square', 0.12));
             } else {
-                // 習慣修煉轉盤：懸疑低沉揭示音
                 playTone(ctx, 440.00, now, 0.14, 'triangle', 0.16);
                 playTone(ctx, 369.99, now + 0.15, 0.14, 'triangle', 0.16);
                 playTone(ctx, 293.66, now + 0.30, 0.36, 'sawtooth', 0.11, 220.00);
@@ -1644,6 +1670,14 @@
             }
         }
 
+        function playGainSound() {
+            playSoundPositive(false);
+        }
+
+        function playLossSound() {
+            playSoundSad();
+        }
+
         // ======================== UTILITIES ========================
         function getTodayStr() {
             const d = new Date();
@@ -1667,12 +1701,10 @@
             const def = createDefaultState();
             let parsed = null;
 
-            // 引擎 0：讀取內嵌在 HTML 檔案中的永久打包資料
             if (window.__EMBEDDED_CLASS_STATE__ && Array.isArray(window.__EMBEDDED_CLASS_STATE__.students)) {
                 parsed = window.__EMBEDDED_CLASS_STATE__;
             }
 
-            // 引擎 1：讀取網址 Hash (#DATA=...)
             if (!parsed) {
                 try {
                     if (window.location.hash && window.location.hash.startsWith('#DATA=')) {
@@ -1683,7 +1715,6 @@
                 } catch (e) {}
             }
 
-            // 引擎 2：讀取 localStorage（支援主 key 與備援 key）
             if (!parsed) {
                 try {
                     const rawLocal = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY + '_backup');
@@ -1691,7 +1722,6 @@
                 } catch (e) {}
             }
 
-            // 引擎 3：讀取 window.name
             if (!parsed) {
                 try {
                     if (window.name && window.name.startsWith(STORAGE_KEY + '::')) {
@@ -1701,7 +1731,6 @@
                 } catch (e) {}
             }
 
-            // 引擎 4：讀取 IndexedDB 備援
             if (!parsed) {
                 restoreFromIndexedDB();
             }
@@ -1728,13 +1757,11 @@
                 state = def;
             }
 
-            // 日期變更時自動重置今日打卡容器
             const today = getTodayStr();
             if (!state.checkins || state.checkins.date !== today) {
                 state.checkins = { date: today, records: {}, rewarded: false };
             }
 
-            // 確保班長預設週薪同步為 12 點（若仍維持舊預設 2 點）
             if (Array.isArray(state.officers)) {
                 const leader = state.officers.find(o => o.title === '班長' && Number(o.baseSalary) === 2);
                 if (leader) leader.baseSalary = 12;
@@ -1803,20 +1830,17 @@
             let winOk = false;
             let hashOk = false;
 
-            // 引擎 A：寫入 localStorage 雙份
             try {
                 localStorage.setItem(STORAGE_KEY, serialized);
                 localStorage.setItem(STORAGE_KEY + '_backup', serialized);
                 localOk = !!localStorage.getItem(STORAGE_KEY);
             } catch (e) {}
 
-            // 引擎 B：寫入 window.name
             try {
                 window.name = STORAGE_KEY + '::' + serialized;
                 winOk = window.name.startsWith(STORAGE_KEY + '::');
             } catch (e) {}
 
-            // 引擎 C：寫入網址 URL Hash
             try {
                 const encoded = btoa(unescape(encodeURIComponent(serialized)));
                 if (encoded.length < 32000) {
@@ -1825,7 +1849,6 @@
                 }
             } catch (e) {}
 
-            // 引擎 D：寫入 IndexedDB
             saveToIndexedDB(serialized);
 
             const banner = document.getElementById('storage-status-banner');
@@ -1919,45 +1942,266 @@
             document.body.removeChild(ta);
         }
 
-        // ======================== SOUND EFFECTS ENGINE (WEB AUDIO SYNTH) ========================
-        function getAudioContext() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) audioCtx = new AudioCtx();
+        // ======================== WORD & PDF BEAUTIFUL EXPORT (OFFICERS & CLEANING) ========================
+        function downloadWordDocument(htmlBody, filename) {
+            const fullHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${escapeHtml(filename)}</title>
+                    <style>
+                        @page { size: A4 landscape; margin: 1.2cm; }
+                        body { font-family: "Microsoft JhengHei", "標楷體", sans-serif; color: #1E293B; }
+                        table { border-collapse: collapse; width: 100%; }
+                        th, td { border: 1.5px solid #334155; padding: 6px 8px; }
+                    </style>
+                </head>
+                <body>${htmlBody}</body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename.endsWith('.doc') ? filename : filename + '.doc';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function openPrintPreviewWindow(title, htmlBody, landscape = true) {
+            const win = window.open('', '_blank', 'width=1050,height=780');
+            if (!win) {
+                showToast('瀏覽器阻擋了列印視窗，請允許彈出視窗或改用「匯出美化 Word」', 'warn');
+                return;
             }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
-            return audioCtx;
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="zh-TW">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${escapeHtml(title)}</title>
+                    <style>
+                        @page { size: A4 ${landscape ? 'landscape' : 'portrait'}; margin: 1.1cm; }
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+                            color: #1E293B;
+                            margin: 0;
+                            padding: 16px;
+                            background: #fff;
+                            -webkit-print-color-adjust: exact !important;
+                            print-color-adjust: exact !important;
+                        }
+                        .no-print-bar {
+                            background: #FEF3C7;
+                            border: 2px solid #D97706;
+                            border-radius: 8px;
+                            padding: 10px 16px;
+                            margin-bottom: 14px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            font-size: 13px;
+                            font-weight: bold;
+                        }
+                        .print-btn {
+                            background: #E11D48;
+                            color: #fff;
+                            border: none;
+                            border-radius: 6px;
+                            padding: 8px 16px;
+                            font-size: 14px;
+                            font-weight: bold;
+                            cursor: pointer;
+                        }
+                        @media print {
+                            .no-print-bar { display: none !important; }
+                            body { padding: 0; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="no-print-bar">
+                        <span>🖨️ 教室公佈欄預覽（請在列印視窗選擇印表機，或目的地選「另存為 PDF」）</span>
+                        <button class="print-btn" onclick="window.print()">立即列印 / 另存 PDF</button>
+                    </div>
+                    ${htmlBody}
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() { window.print(); }, 350);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            win.document.close();
         }
 
-        function playToneNote(ctx, freq, startTime, duration, type = 'square', volume = 0.14) {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, startTime);
+        function buildBeautifulOfficersHTML() {
+            const className = escapeHtml(state.config.className || '三年一班');
+            const teacherName = escapeHtml(state.config.teacherName || '導師');
+            const half = Math.ceil(state.officers.length / 2);
+            const leftOfficers = state.officers.slice(0, half);
+            const rightOfficers = state.officers.slice(half);
 
-            gain.gain.setValueAtTime(0.001, startTime);
-            gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            const renderOfficerSubTable = (list) => `
+                <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+                    <thead>
+                        <tr style="background-color:#4F46E5; color:#FFFFFF;">
+                            <th style="border:1.5px solid #312E81; padding:7px 6px; width:24%; text-align:center;">幹部職稱</th>
+                            <th style="border:1.5px solid #312E81; padding:7px 6px; width:26%; text-align:center;">座號 / 姓名</th>
+                            <th style="border:1.5px solid #312E81; padding:7px 8px; text-align:left;">工作任務說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map((off, i) => {
+                            const s = findStudent(off.studentNum);
+                            const bg = i % 2 === 0 ? '#FFFFFF' : '#F5F3FF';
+                            const studentText = s
+                                ? `<span style="color:#4338CA; font-weight:900;">${escapeHtml(s.num)}號</span> <b>${escapeHtml(s.name)}</b>`
+                                : (off.studentNum ? `${escapeHtml(off.studentNum)}號` : '<span style="color:#94A3B8;">待指派</span>');
+                            return `
+                                <tr style="background-color:${bg};">
+                                    <td style="border:1.5px solid #64748B; padding:6px; text-align:center; font-weight:900; color:#1E1B4B;">
+                                        🎖️ ${escapeHtml(off.title)}
+                                    </td>
+                                    <td style="border:1.5px solid #64748B; padding:6px; text-align:center; font-size:13px;">
+                                        ${studentText}
+                                    </td>
+                                    <td style="border:1.5px solid #64748B; padding:6px 8px; color:#334155; line-height:1.35;">
+                                        ${escapeHtml(off.task || '協助班級事務')}
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
 
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(startTime);
-            osc.stop(startTime + duration + 0.02);
+            return `
+                <div style="border:3px solid #312E81; border-radius:12px; padding:14px 16px; background-color:#FFFFFF;">
+                    <div style="background-color:#EEF2FF; border:2px solid #4F46E5; border-radius:8px; padding:10px 14px; margin-bottom:12px; text-align:center;">
+                        <div style="font-size:22px; font-weight:900; color:#1E1B4B; letter-spacing:2px;">
+                            🌟 ${className} 班級小幹部職掌一覽表 🌟
+                        </div>
+                        <div style="font-size:12px; color:#4338CA; font-weight:bold; margin-top:4px;">
+                            導師：${teacherName} ｜ 製表日期：${getTodayStr()} ｜ 齊心服務、快樂成長！
+                        </div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; border:none;">
+                        <tr>
+                            <td style="width:49.2%; vertical-align:top; border:none; padding:0;">
+                                ${renderOfficerSubTable(leftOfficers)}
+                            </td>
+                            <td style="width:1.6%; border:none; padding:0;"></td>
+                            <td style="width:49.2%; vertical-align:top; border:none; padding:0;">
+                                ${renderOfficerSubTable(rightOfficers)}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
         }
 
-        // 加分上揚音效（瑪莉歐金幣 + 上揚三連音）
-        function playGainSound() {
-            playSoundPositive(false);
+        function buildBeautifulCleaningHTML() {
+            const className = escapeHtml(state.config.className || '三年一班');
+            const teacherName = escapeHtml(state.config.teacherName || '導師');
+
+            const renderCleanTable = (title, headerBg, stripeBg, rows) => `
+                <div style="margin-bottom:8px; font-size:15px; font-weight:900; color:#0F172A; padding:5px 10px; background-color:${stripeBg}; border-left:5px solid ${headerBg};">
+                    ${title}
+                </div>
+                <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+                    <thead>
+                        <tr style="background-color:${headerBg}; color:#FFFFFF;">
+                            <th style="border:1.5px solid #334155; padding:7px 6px; width:34%; text-align:left;">打掃區域 / 項目</th>
+                            <th style="border:1.5px solid #334155; padding:7px 6px; width:28%; text-align:center;">負責同學</th>
+                            <th style="border:1.5px solid #334155; padding:7px 8px; text-align:left;">工作重點提醒</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map((r, i) => {
+                            const s = findStudent(r.studentNum);
+                            const bg = i % 2 === 0 ? '#FFFFFF' : stripeBg;
+                            const studentText = s
+                                ? `<span style="color:#0369A1; font-weight:900;">${escapeHtml(s.num)}號</span> <b>${escapeHtml(s.name)}</b>`
+                                : (r.studentNum ? `${escapeHtml(r.studentNum)}號` : '<span style="color:#94A3B8;">待指派</span>');
+                            return `
+                                <tr style="background-color:${bg};">
+                                    <td style="border:1.5px solid #64748B; padding:6px 8px; font-weight:900; color:#0F172A;">
+                                        ${escapeHtml(r.zone)}
+                                    </td>
+                                    <td style="border:1.5px solid #64748B; padding:6px; text-align:center; font-size:13px;">
+                                        ${studentText}
+                                    </td>
+                                    <td style="border:1.5px solid #64748B; padding:6px 8px; color:#334155;">
+                                        ${escapeHtml(r.note || '認真負責、保持整潔')}
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            return `
+                <div style="border:3px solid #047857; border-radius:12px; padding:14px 16px; background-color:#FFFFFF;">
+                    <div style="background-color:#ECFDF5; border:2px solid #059669; border-radius:8px; padding:10px 14px; margin-bottom:12px; text-align:center;">
+                        <div style="font-size:22px; font-weight:900; color:#064E3B; letter-spacing:2px;">
+                            🧹 ${className} 內外掃區工作分配一覽表 🧹
+                        </div>
+                        <div style="font-size:12px; color:#047857; font-weight:bold; margin-top:4px;">
+                            導師：${teacherName} ｜ 製表日期：${getTodayStr()} ｜ 外掃區請準時到校，大家一起愛護校園！
+                        </div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; border:none;">
+                        <tr>
+                            <td style="width:49%; vertical-align:top; border:none; padding:0;">
+                                ${renderCleanTable('🌳 外掃區（提早到校打掃）', '#D97706', '#FFFBEB', state.cleaning.outer)}
+                            </td>
+                            <td style="width:2%; border:none; padding:0;"></td>
+                            <td style="width:49%; vertical-align:top; border:none; padding:0;">
+                                ${renderCleanTable('🏫 內掃區（教室與走廊整潔）', '#0284C7', '#F0F9FF', state.cleaning.inner)}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
         }
 
-        function playLossSound() {
-            playSoundSad();
+        function exportOfficersWord() {
+            const html = buildBeautifulOfficersHTML();
+            downloadWordDocument(html, `${state.config.className}_班級小幹部職掌表_${getTodayStr()}.doc`);
+            showToast('📄 已匯出「班級幹部 Word 檔 (.doc)」，可直接開啟列印張貼！', 'success');
         }
 
-        function toggleSoundEffects() {
-            toggleSoundMute();
+        function printBeautifulOfficers() {
+            const html = buildBeautifulOfficersHTML();
+            openPrintPreviewWindow(`${state.config.className} 班級小幹部職掌表`, html, true);
+        }
+
+        function exportCleaningWord() {
+            const html = buildBeautifulCleaningHTML();
+            downloadWordDocument(html, `${state.config.className}_內外掃區分配表_${getTodayStr()}.doc`);
+            showToast('📄 已匯出「內外掃區 Word 檔 (.doc)」，可直接開啟列印張貼！', 'success');
+        }
+
+        function printBeautifulOfficers() {
+            const html = buildBeautifulOfficersHTML();
+            openPrintPreviewWindow(`${state.config.className} 班級小幹部職掌表`, html, true);
+        }
+
+        function exportCleaningWord() {
+            const html = buildBeautifulCleaningHTML();
+            downloadWordDocument(html, `${state.config.className}_內外掃區分配表_${getTodayStr()}.doc`);
+            showToast('📄 已匯出美化版「內外掃區 Word 檔 (.doc)」，可直接開啟列印張貼！', 'success');
+        }
+
+        function printBeautifulCleaning() {
+            const html = buildBeautifulCleaningHTML();
+            openPrintPreviewWindow(`${state.config.className} 內外掃區工作分配表`, html, true);
         }
 
         // ======================== HEADER, ROLE & AUTH ========================
@@ -2018,10 +2262,10 @@
             if (sndBtn) {
                 sndBtn.innerHTML = soundEnabled
                     ? '<i class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">音效：開</span>'
-                    : '<i class="fa-solid fa-volume-xmark"></i> <span class="hidden xl:inline">音效：關</span>';
+                    : '<i class="fa-solid fa-volume-xmark text-mario-red"></i> <span class="hidden xl:inline">音效：關</span>';
                 sndBtn.className = soundEnabled
                     ? 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-mario-ink border-2 border-mario-ink hover:bg-amber-200 transition'
-                    : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-slate-200 text-slate-500 border-2 border-mario-ink hover:bg-slate-300 transition';
+                    : 'flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-slate-200 text-slate-600 border-2 border-mario-ink hover:bg-slate-300 transition';
             }
 
             const pendingStudents = new Set(state.treasures.filter(t => t.kind === 'habit' && t.status === 'active').map(t => t.studentNum));
@@ -2319,7 +2563,6 @@
                     if (activeTab === 'checkin') renderCheckinView();
                 }
 
-                // 時間到達或超過截止時間自動結算一次準時獎勵
                 if (!state.checkins.rewarded && `${hh}:${mm}` >= state.config.checkinCutoff) {
                     executeMorningBonus(true);
                 }
@@ -2408,7 +2651,6 @@
             const prevRec = state.checkins.records[num];
             const prevStatus = prevRec ? (prevRec.status || (prevRec.onTime ? 'ontime' : 'late')) : 'absent';
 
-            // 若原本已經是「遲到」，要改成其他狀態（例如未到或請假）須輸入老師密碼驗證
             if (prevStatus === 'late' && status !== 'late') {
                 cancelWrongCheckinLate(num, status);
                 return;
@@ -2596,7 +2838,7 @@
 
         function getCurrentWeekRange() {
             const now = new Date();
-            const day = now.getDay(); // 0=週日, 1=週一...
+            const day = now.getDay();
             const diffToMon = (day === 0 ? -6 : 1 - day);
             const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
             const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
@@ -2647,9 +2889,9 @@
 
             const podiumGrid = document.getElementById('weekly-podium-grid');
             const podiumConfigs = [
-                { rank: 1, medal: '🥇 第 1 名（本週加分王）', bg: 'bg-gradient-to-b from-amber-200 via-yellow-100 to-white', border: 'border-mario-gold' },
-                { rank: 2, medal: '🥈 第 2 名（表現優異）', bg: 'bg-gradient-to-b from-slate-200 via-slate-100 to-white', border: 'border-slate-400' },
-                { rank: 3, medal: '🥉 第 3 名（表現優異）', bg: 'bg-gradient-to-b from-orange-200 via-amber-50 to-white', border: 'border-amber-600' }
+                { rank: 1, medal: '🥇 第 1 名（本週加分王）', bg: 'bg-gradient-to-b from-amber-200 via-yellow-100 to-white' },
+                { rank: 2, medal: '🥈 第 2 名（表現優異）', bg: 'bg-gradient-to-b from-slate-200 via-slate-100 to-white' },
+                { rank: 3, medal: '🥉 第 3 名（表現優異）', bg: 'bg-gradient-to-b from-orange-200 via-amber-50 to-white' }
             ];
 
             podiumGrid.innerHTML = podiumConfigs.map(cfg => {
@@ -2754,7 +2996,6 @@
                             </div>
                         </div>
 
-                        <!-- Progress to Honor Wheel -->
                         <div>
                             <div class="w-full h-2.5 bg-slate-200 rounded-full border border-mario-ink overflow-hidden">
                                 <div class="h-full ${canHonor ? 'bg-mario-gold' : 'bg-mario-greenLight'}" style="width:${pct}%"></div>
@@ -4020,6 +4261,7 @@
                 showToast(`已刪除掃區工作「${row.zone}」`, 'info');
             });
         }
+
         function openBatchCleaningModal() {
             document.getElementById('batch-cleaning-textarea').value = '';
             const outerLen = state.cleaning.outer.length;
